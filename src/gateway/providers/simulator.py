@@ -264,7 +264,9 @@ def classify_ticket(text: str) -> tuple[str, str, str]:
 
 
 def _summary(text: str, max_words: int = 18) -> str:
-    first = _sentences(text)[0] if _sentences(text) else text
+    # Skip label lines such as "Ticket:" that templates put before the content.
+    sentences = [s for s in _sentences(text) if not (s.endswith(":") and len(s.split()) <= 3)]
+    first = sentences[0] if sentences else text
     words = first.split()
     clipped = " ".join(words[:max_words]).rstrip(".,;:")
     return f"Customer reports: {clipped}."

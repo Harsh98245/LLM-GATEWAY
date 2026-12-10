@@ -44,9 +44,10 @@ async def test_metrics_token_required_when_configured(tmp_path) -> None:  # type
     from gateway.main import create_app
 
     app = create_app(make_settings(tmp_path, metrics_token="metrics-token-for-tests-0001"))
-    async with app.router.lifespan_context(app), httpx.AsyncClient(
-        transport=httpx.ASGITransport(app=app), base_url="http://test"
-    ) as client:
+    async with (
+        app.router.lifespan_context(app),
+        httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client,
+    ):
         assert (await client.get("/metrics")).status_code == 401
         ok = await client.get(
             "/metrics", headers={"Authorization": "Bearer metrics-token-for-tests-0001"}
