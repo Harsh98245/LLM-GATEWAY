@@ -19,6 +19,7 @@ from gateway.core.redis_client import create_redis
 from gateway.core.router import Router
 from gateway.core.usage import UsageWriter
 from gateway.db.session import Database
+from gateway.guardrails.pipeline import GuardrailPipeline, classifier_from_router
 from gateway.prompts.registry import PromptRegistry
 from gateway.providers.factory import build_providers
 from gateway.seed import seed_all
@@ -51,6 +52,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             limiter=RateLimiter(redis),
             quotas=QuotaManager(redis),
             prompts=PromptRegistry(db),
+            guardrails=GuardrailPipeline(
+                app_config.guardrails, classifier=classifier_from_router(router)
+            ),
         )
         try:
             yield
