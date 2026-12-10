@@ -8,13 +8,14 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 
-from gateway.api import admin, auth, models
+from gateway.api import admin, auth, chat, embeddings, models, usage
 from gateway.api.errors import install_error_handlers
 from gateway.api.middleware import BodySizeLimitMiddleware, RequestIdMiddleware
 from gateway.config import Settings, get_settings, load_app_config
 from gateway.core.authn import Authenticator
 from gateway.core.redis_client import create_redis
 from gateway.core.router import Router
+from gateway.core.usage import UsageWriter
 from gateway.db.session import Database
 from gateway.providers.factory import build_providers
 from gateway.seed import seed_all
@@ -34,6 +35,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             await db.create_all()
             await seed_all(db, settings, app_config)
         router = Router(app_config.models, build_providers(app_config.models, settings))
+        usage_writer = UsageWriter(db)
+        usage_writer.start()
         app.state.gw = AppState(
             settings=settings,
             config=app_config,
@@ -41,10 +44,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             redis=redis,
             auth=Authenticator(db, settings),
             router=router,
+            usage=usage_writer,
         )
         try:
             yield
         finally:
+            await usage_writer.aclose()
             await router.aclose()
             await redis.aclose()
             await db.dispose()
@@ -62,7 +67,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_request_bytes)
     app.add_middleware(RequestIdMiddleware)
 
-    for module in (auth, models, admin):
+    for module in (auth, chat, embeddings, models, usage, admin):
         app.include_router(module.router)
 
     @app.get("/healthz", tags=["ops"])
