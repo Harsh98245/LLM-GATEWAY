@@ -1,0 +1,114 @@
+# Model aliases, providers, fallbacks and the price table.
+#
+# PRICES NEED MANUAL VERIFICATION. The live-provider prices below were copied from
+# Anthropic's published table (cached 2026-11-03) and are an estimate only. Check each
+# provider's current pricing page before trusting any cost number. Fake-provider prices
+# are invented so that cost metrics have realistic magnitudes; they are not real prices.
+pricing_verified: false
+pricing_note: "Estimates only. Verify against each provider's current pricing page."
+
+# SSRF protection: a provider base_url must match one of these exactly
+# (scheme, host and port), and its path must start with the allowed path.
+allowed_base_urls:
+  - https://api.anthropic.com
+  - https://api.openai.com/v1
+  - http://localhost:11434/v1   # local OpenAI-compatible server (e.g. Ollama), dev only
+
+providers:
+  fake-primary:
+    type: fake
+    latency_ms: 200
+    jitter_ms: 40
+    error_rate: 0.02
+    seed: 7
+    timeout_s: 5
+  fake-secondary:
+    type: fake
+    latency_ms: 250
+    jitter_ms: 40
+    error_rate: 0.02
+    seed: 11
+    timeout_s: 5
+  anthropic:
+    type: anthropic
+    base_url: https://api.anthropic.com
+    api_key_env: ANTHROPIC_API_KEY
+    live: true
+    timeout_s: 120
+  openai:
+    type: openai_compat
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    live: true
+    timeout_s: 120
+
+aliases:
+  chat-default:
+    kind: chat
+    description: Default chat model (simulated). Falls back to the secondary fake provider.
+    targets:
+      - { provider: fake-primary, model: fake-large }
+      - { provider: fake-secondary, model: fake-large }
+  chat-fast:
+    kind: chat
+    description: Cheaper, weaker simulated model.
+    targets:
+      - { provider: fake-primary, model: fake-small }
+      - { provider: fake-secondary, model: fake-small }
+  judge-default:
+    kind: chat
+    description: Simulated judge. Deliberately a different alias from the models it judges.
+    targets:
+      - { provider: fake-secondary, model: fake-judge }
+  embed-default:
+    kind: embedding
+    description: Simulated embeddings (hashed bag of words, 256 dims).
+    targets:
+      - { provider: fake-primary, model: fake-embed }
+      - { provider: fake-secondary, model: fake-embed }
+  chat-legacy:
+    kind: chat
+    description: Kept for old clients; use chat-default.
+    deprecated: true
+    sunset: "2027-06-30"
+    targets:
+      - { provider: fake-primary, model: fake-small }
+
+  # Live aliases: only usable when GATEWAY_ENABLE_LIVE_PROVIDERS=true AND the team has allow_live.
+  claude:
+    kind: chat
+    description: Claude Opus 5.5, falling back to Claude Sonnet 5.5.
+    targets:
+      - { provider: anthropic, model: claude-opus-5-5 }
+      - { provider: anthropic, model: claude-sonnet-5-5 }
+    params: { effort: medium }
+  claude-judge:
+    kind: chat
+    description: Claude Sonnet 5.5 as an LLM judge (a different model from the default target).
+    targets:
+      - { provider: anthropic, model: claude-sonnet-5-5 }
+    params: { effort: low }
+  claude-fast:
+    kind: chat
+    description: Claude Haiku 5.5.
+    targets:
+      - { provider: anthropic, model: claude-haiku-5-5 }
+  openai-compatible:
+    kind: chat
+    description: Any OpenAI-compatible endpoint. Set the model name to one your endpoint serves.
+    targets:
+      - { provider: openai, model: set-me-in-config }
+
+# USD per one million tokens. Key: provider/model.
+prices:
+  fake-primary/fake-large: { input_per_mtok: 2.00, output_per_mtok: 10.00 }
+  fake-secondary/fake-large: { input_per_mtok: 2.00, output_per_mtok: 10.00 }
+  fake-primary/fake-small: { input_per_mtok: 0.10, output_per_mtok: 0.50 }
+  fake-secondary/fake-small: { input_per_mtok: 0.10, output_per_mtok: 0.50 }
+  fake-secondary/fake-judge: { input_per_mtok: 2.00, output_per_mtok: 10.00 }
+  fake-primary/fake-embed: { input_per_mtok: 0.02, output_per_mtok: 0.0 }
+  fake-secondary/fake-embed: { input_per_mtok: 0.02, output_per_mtok: 0.0 }
+  anthropic/claude-opus-5-5: { input_per_mtok: 4.00, output_per_mtok: 20.00 }
+  anthropic/claude-sonnet-5-5: { input_per_mtok: 2.00, output_per_mtok: 10.00 }
+  anthropic/claude-haiku-5-5: { input_per_mtok: 0.10, output_per_mtok: 0.50 }
+  openai/set-me-in-config: { input_per_mtok: 0.0, output_per_mtok: 0.0 }

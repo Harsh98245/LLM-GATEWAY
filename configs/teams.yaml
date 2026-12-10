@@ -1,0 +1,62 @@
+# Teams seeded at startup. Limits can later be changed through the admin API.
+# All teams are fictional.
+teams:
+  - name: platform-admin
+    description: Platform team. Owns aliases, prompts and keys.
+    scopes: [chat, embed, eval, admin]
+    rpm: 600
+    tokens_per_day: 5000000
+    spend_per_day_usd: 25.0
+    allowed_aliases: ["*"]
+    allow_live: true
+    guardrail_policy: default
+
+  - name: support-app
+    description: Customer-support assistant (example application).
+    scopes: [chat, embed, eval]
+    rpm: 300
+    tokens_per_day: 2000000
+    spend_per_day_usd: 10.0
+    allowed_aliases: [chat-default, chat-fast, judge-default, embed-default, chat-legacy]
+    allow_live: false
+    guardrail_policy: default
+
+  - name: public-demo
+    description: Key used by the public demo URL. Fake provider only, strict limits.
+    scopes: [chat, embed]
+    rpm: 20
+    tokens_per_day: 50000
+    spend_per_day_usd: 0.50
+    allowed_aliases: [chat-default, chat-fast, embed-default]
+    allow_live: false
+    guardrail_policy: strict
+
+  - name: loadtest
+    description: Load-test traffic. High limits, fake provider only.
+    scopes: [chat, embed]
+    rpm: 100000
+    tokens_per_day: 1000000000
+    spend_per_day_usd: 100000.0
+    allowed_aliases: [chat-default, chat-fast, embed-default]
+    allow_live: false
+    guardrail_policy: default
+
+  - name: ratelimit-demo
+    description: Tiny per-minute limit, used to show 429 behaviour.
+    scopes: [chat]
+    rpm: 60
+    tokens_per_day: 1000000
+    spend_per_day_usd: 5.0
+    allowed_aliases: [chat-default]
+    allow_live: false
+    guardrail_policy: default
+
+  - name: redteam-noguard
+    description: Guardrails off. Only used by safety evals to measure the effect of guardrails.
+    scopes: [chat, eval]
+    rpm: 600
+    tokens_per_day: 5000000
+    spend_per_day_usd: 5.0
+    allowed_aliases: [chat-default, chat-fast]
+    allow_live: false
+    guardrail_policy: "off"

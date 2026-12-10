@@ -1,0 +1,70 @@
+# Guardrail policies. Each team picks one policy (teams.yaml: guardrail_policy).
+#
+# fail_mode: what happens when a check itself crashes.
+#   closed -> the request is refused (503 guardrail-unavailable)
+#   open   -> the request continues and an "error_allow" event is logged
+#
+# Actions: block (refuse), redact (replace matches), flag (log only), allow (do nothing).
+default_policy: default
+
+policies:
+  default:
+    fail_mode: closed
+    input:
+      pii:
+        enabled: true
+        action: redact
+        entities: [email, phone, credit_card, sin, account_number]
+        use_presidio: false
+      injection:
+        enabled: true
+        action: block
+        threshold: 0.5
+        classifier_enabled: false
+        classifier_alias: chat-fast
+    output:
+      pii_leak_action: redact
+      max_output_chars: 8000
+      enforce_json_schema: true
+
+  strict:
+    fail_mode: closed
+    input:
+      pii:
+        enabled: true
+        action: block
+        entities: [email, phone, credit_card, sin, account_number]
+      injection:
+        enabled: true
+        action: block
+        threshold: 0.35
+    output:
+      pii_leak_action: block
+      max_output_chars: 4000
+      enforce_json_schema: true
+
+  permissive:
+    fail_mode: open
+    input:
+      pii:
+        enabled: true
+        action: flag
+        entities: [email, phone, credit_card, sin, account_number]
+      injection:
+        enabled: true
+        action: flag
+        threshold: 0.5
+    output:
+      pii_leak_action: flag
+      max_output_chars: 16000
+      enforce_json_schema: false
+
+  "off":
+    fail_mode: open
+    input:
+      pii: { enabled: false }
+      injection: { enabled: false }
+    output:
+      pii_leak_action: allow
+      max_output_chars: 100000
+      enforce_json_schema: false

@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Local state and secrets
+.env
+.env.*
+!.env.example
+.local/
+*.pem
+*.key
+
+# Eval runs (only reported runs are committed)
+evals/runs/*
+!evals/runs/reported/
+!evals/runs/.gitkeep
+
+# Load test scratch output (summaries in loadtests/results are committed)
+loadtests/results/raw/
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+.terraform.lock.hcl
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

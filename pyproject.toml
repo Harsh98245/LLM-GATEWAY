@@ -1,0 +1,113 @@
+[project]
+name = "llm-gateway"
+version = "0.1.0"
+description = "LLM gateway and evaluation platform (portfolio project, synthetic data only)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "sqlalchemy[asyncio]>=2.0.30",
+    "asyncpg>=0.29",
+    "aiosqlite>=0.20",
+    "alembic>=1.13",
+    "redis>=5.0",
+    "fakeredis[lua]>=2.23",
+    "pyjwt>=2.8",
+    "jinja2>=3.1",
+    "jsonschema>=4.22",
+    "pyyaml>=6.0",
+    "httpx>=0.27",
+    "anthropic>=0.40",
+    "opentelemetry-api>=1.25",
+    "opentelemetry-sdk>=1.25",
+    "opentelemetry-exporter-otlp-proto-http>=1.25",
+    "prometheus-client>=0.20",
+    "typer>=0.12",
+    "rich>=13.7",
+    "llm-gateway-client",
+]
+
+[project.optional-dependencies]
+presidio = ["presidio-analyzer>=2.2"]
+explorer = ["streamlit>=1.35"]
+
+[project.scripts]
+llm-eval = "evalkit.cli:app"
+gateway-seed = "gateway.seed:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=5.0",
+    "ruff>=0.5",
+    "mypy>=1.10",
+    "types-PyYAML",
+    "types-jsonschema",
+    "bandit>=1.7",
+    "pip-audit>=2.7",
+    "schemathesis>=3.30",
+    "locust>=2.29",
+]
+
+[tool.uv.sources]
+llm-gateway-client = { path = "sdk", editable = true }
+
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gateway", "src/evalkit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "sdk/tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["src", "."]
+markers = [
+    "integration: needs real Postgres and Redis (set INTEGRATION_DATABASE_URL / INTEGRATION_REDIS_URL)",
+    "contract: schemathesis contract tests",
+]
+filterwarnings = ["ignore::DeprecationWarning:schemathesis.*"]
+
+[tool.coverage.run]
+source = ["src/gateway", "src/evalkit", "sdk/llm_gateway_client"]
+omit = ["*/migrations/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["src/gateway/db/migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = ["S101", "B008", "RUF012", "S311"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S108"]
+"sdk/tests/**" = ["S105", "S106"]
+"loadtests/**" = ["S105"]
+"scripts/**" = ["S603", "S607"]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = ["src", "sdk"]
+packages = ["gateway", "evalkit", "llm_gateway_client"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = true
+disallow_untyped_defs = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["gateway.db.migrations.*"]
+ignore_errors = true
+
+[tool.bandit]
+exclude_dirs = ["tests", "sdk/tests", ".venv"]
+skips = ["B311"]

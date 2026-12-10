@@ -1,0 +1,18 @@
+[project]
+name = "llm-gateway-client"
+version = "0.1.0"
+description = "Typed Python client for the LLM gateway (sync and async)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["httpx>=0.27", "pydantic>=2.7"]
+
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["llm_gateway_client"]
+
+[tool.hatch.build.targets.sdist]
+include = ["llm_gateway_client", "README.md", "CHANGELOG.md"]
