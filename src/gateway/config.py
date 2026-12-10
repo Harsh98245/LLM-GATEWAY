@@ -43,6 +43,10 @@ class Settings(BaseSettings):
     log_json: bool = True
     fake_latency_ms: int | None = None
     fake_error_rate: float | None = None
+    auto_setup: bool = Field(
+        default=False,
+        description="Create tables and seed at startup (tests, offline evals, local SQLite).",
+    )
 
     @model_validator(mode="after")
     def _check_prod_secret(self) -> Settings:

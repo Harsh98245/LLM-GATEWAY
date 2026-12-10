@@ -1,0 +1,21 @@
+"""AppState: every long-lived service the request handlers need, built once at startup."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any
+
+from gateway.config import AppConfig, Settings
+from gateway.core.authn import Authenticator
+from gateway.db.session import Database
+
+
+@dataclass
+class AppState:
+    """Container for shared services (attached to ``app.state.gw``)."""
+
+    settings: Settings
+    config: AppConfig
+    db: Database
+    redis: Any
+    auth: Authenticator
