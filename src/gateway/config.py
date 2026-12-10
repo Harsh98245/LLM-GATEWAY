@@ -39,6 +39,10 @@ class Settings(BaseSettings):
     cache_ttl_seconds: int = 3600
     idempotency_ttl_seconds: int = 86400
     otel_exporter_endpoint: str | None = None
+    otel_sample_rate: float = Field(default=1.0, ge=0.0, le=1.0)
+    metrics_token: SecretStr | None = Field(
+        default=None, description="If set, GET /metrics needs 'Authorization: Bearer <token>'."
+    )
     log_level: str = "INFO"
     log_json: bool = True
     fake_latency_ms: int | None = None

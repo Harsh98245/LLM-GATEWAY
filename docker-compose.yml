@@ -1,6 +1,29 @@
 name: llm-gateway
 
+# Local stack: gateway + Postgres + Redis + OpenTelemetry collector + Jaeger + Prometheus
+# + Grafana. Every port is bound to 127.0.0.1. The gateway uses only fake providers unless
+# GATEWAY_ENABLE_LIVE_PROVIDERS=true is set in .env (which can cost money).
+
+x-healthy: &healthy
+  condition: service_healthy
+
 services:
+  gateway:
+    build: .
+    image: llm-gateway:local
+    env_file: [.env]
+    environment:
+      GATEWAY_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-gateway}:${POSTGRES_PASSWORD:-gateway}@postgres:5432/${POSTGRES_DB:-gateway}
+      GATEWAY_REDIS_URL: redis://redis:6379/0
+      GATEWAY_OTEL_EXPORTER_ENDPOINT: http://otel-collector:4318
+      GATEWAY_LOG_JSON: "true"
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      postgres: *healthy
+      redis: *healthy
+      otel-collector:
+        condition: service_started
+
   postgres:
     image: postgres:16-alpine
     environment:
@@ -22,6 +45,43 @@ services:
       test: ["CMD", "redis-cli", "ping"]
       interval: 3s
       retries: 20
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.120.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes: ["./infra/otel/collector.yaml:/etc/otelcol/config.yaml:ro"]
+    ports: ["127.0.0.1:4318:4318"]
+    depends_on: [jaeger]
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.66.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports: ["127.0.0.1:16686:16686"]
+
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=7d
+    volumes:
+      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infra/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports: ["127.0.0.1:9090:9090"]
+    depends_on: [gateway]
+
+  grafana:
+    image: grafana/grafana:11.5.2
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in .env (make setup does)}
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [prometheus, jaeger]
 
 volumes:
   pgdata:

@@ -20,14 +20,18 @@ _tracer = trace.get_tracer("llm-gateway")
 _configured = False
 
 
-def setup_tracing(service_name: str, otlp_endpoint: str | None) -> None:
+def setup_tracing(service_name: str, otlp_endpoint: str | None, sample_rate: float = 1.0) -> None:
     """Install a tracer provider that exports spans over OTLP/HTTP (if an endpoint is set)."""
     global _configured
     if _configured or not otlp_endpoint:
         return
     from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
+    from opentelemetry.sdk.trace.sampling import ParentBased, TraceIdRatioBased
 
-    provider = TracerProvider(resource=Resource.create({"service.name": service_name}))
+    provider = TracerProvider(
+        resource=Resource.create({"service.name": service_name}),
+        sampler=ParentBased(TraceIdRatioBased(sample_rate)),
+    )
     endpoint = otlp_endpoint.rstrip("/")
     if not endpoint.endswith("/v1/traces"):
         endpoint += "/v1/traces"

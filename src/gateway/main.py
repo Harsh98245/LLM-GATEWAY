@@ -2,14 +2,16 @@
 
 from __future__ import annotations
 
+import hmac
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
-from fastapi.responses import JSONResponse
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse, Response
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 
 from gateway.api import admin, admin_prompts, auth, chat, embeddings, models, usage
-from gateway.api.errors import install_error_handlers
+from gateway.api.errors import ProblemError, install_error_handlers
 from gateway.api.middleware import BodySizeLimitMiddleware, RequestIdMiddleware
 from gateway.config import Settings, get_settings, load_app_config
 from gateway.core.authn import Authenticator
@@ -22,6 +24,8 @@ from gateway.core.router import Router
 from gateway.core.usage import UsageWriter
 from gateway.db.session import Database
 from gateway.guardrails.pipeline import GuardrailPipeline, classifier_from_router
+from gateway.obs.logging import AccessLogMiddleware, setup_logging
+from gateway.obs.tracing import TracingMiddleware, setup_tracing
 from gateway.prompts.registry import PromptRegistry
 from gateway.providers.factory import build_providers
 from gateway.seed import seed_all
@@ -35,6 +39,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        setup_tracing("llm-gateway", settings.otel_exporter_endpoint, settings.otel_sample_rate)
         db = Database(settings.database_url)
         redis = create_redis(settings.redis_url)
         if settings.auto_setup:
@@ -78,7 +83,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         lifespan=lifespan,
     )
     install_error_handlers(app)
+    # Added innermost first: RequestId -> Tracing -> AccessLog -> BodySizeLimit -> routes.
     app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_request_bytes)
+    app.add_middleware(AccessLogMiddleware)
+    app.add_middleware(TracingMiddleware)
     app.add_middleware(RequestIdMiddleware)
 
     for module in (auth, chat, embeddings, models, usage, admin, admin_prompts):
@@ -104,9 +112,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             status_code=200 if ok else 503,
         )
 
+    @app.get("/metrics", tags=["ops"], include_in_schema=False)
+    async def prometheus_metrics(request: Request) -> Response:
+        """Prometheus metrics (bearer token required when GATEWAY_METRICS_TOKEN is set)."""
+        if settings.metrics_token is not None:
+            expected = f"Bearer {settings.metrics_token.get_secret_value()}"
+            if not hmac.compare_digest(request.headers.get("authorization", ""), expected):
+                raise ProblemError(401, "unauthorized", "Metrics token required")
+        return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
+
     return app
 
 
 def app_factory() -> FastAPI:
     """Entry point for ``uvicorn gateway.main:app_factory --factory``."""
-    return create_app()
+    settings = get_settings()
+    setup_logging(settings.log_level, settings.log_json)
+    return create_app(settings)
