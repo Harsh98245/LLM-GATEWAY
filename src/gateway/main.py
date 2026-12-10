@@ -13,6 +13,8 @@ from gateway.api.errors import install_error_handlers
 from gateway.api.middleware import BodySizeLimitMiddleware, RequestIdMiddleware
 from gateway.config import Settings, get_settings, load_app_config
 from gateway.core.authn import Authenticator
+from gateway.core.cache import ResponseCache
+from gateway.core.idempotency import IdempotencyStore
 from gateway.core.quota import QuotaManager
 from gateway.core.ratelimit import RateLimiter
 from gateway.core.redis_client import create_redis
@@ -55,6 +57,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             guardrails=GuardrailPipeline(
                 app_config.guardrails, classifier=classifier_from_router(router)
             ),
+            cache=ResponseCache(redis, settings.cache_ttl_seconds),
+            idempotency=IdempotencyStore(redis, settings.idempotency_ttl_seconds),
         )
         try:
             yield

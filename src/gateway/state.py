@@ -7,6 +7,8 @@ from typing import Any
 
 from gateway.config import AppConfig, Settings
 from gateway.core.authn import Authenticator
+from gateway.core.cache import ResponseCache
+from gateway.core.idempotency import IdempotencyStore
 from gateway.core.quota import QuotaManager
 from gateway.core.ratelimit import RateLimiter
 from gateway.core.router import Router
@@ -31,3 +33,5 @@ class AppState:
     quotas: QuotaManager
     prompts: PromptRegistry
     guardrails: GuardrailPipeline
+    cache: ResponseCache
+    idempotency: IdempotencyStore

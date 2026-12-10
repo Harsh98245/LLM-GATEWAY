@@ -37,6 +37,7 @@ from gateway.api.schemas import (
 )
 from gateway.config import AliasConfig, GuardrailPolicy
 from gateway.core.authn import Principal
+from gateway.core.cache import CachedReply, cache_key
 from gateway.core.pricing import estimate_cost, worst_case_cost
 from gateway.core.quota import Reservation
 from gateway.core.router import AliasNotFoundError, NoTargetsAvailableError, RouteInfo
@@ -475,9 +476,40 @@ class ChatService:
     async def complete(
         self, principal: Principal, req: ChatRequest
     ) -> tuple[ChatResponse, dict[str, str]]:
-        """Run a non-streaming chat request end to end."""
+        """Run a non-streaming chat request end to end (with the optional response cache)."""
         p = await self.prepare(principal, req)
+        status: CacheStatus = "bypass"
+        key: str | None = None
+        if req.cache:
+            key = self._cache_key(p)
+            cached = await self.state.cache.get(key)
+            if cached is not None:
+                # No provider call: release the reservation and charge nothing.
+                await self._settle(p, 0, 0.0)
+                done = Completed(
+                    cached.text,
+                    cached.finish_reason,
+                    cached.input_tokens,
+                    cached.output_tokens,
+                    0.0,
+                    RouteInfo(cached.provider, cached.model, attempts=0, fallback_used=False),
+                )
+                self._record(p, endpoint="chat", info=done.info, cache_status="hit")
+                return self._response(p, done, "hit"), self._headers(p, done, "hit")
+            status = "miss"
         done = await self._call_and_check(p, "chat")
+        if key is not None:
+            await self.state.cache.put(
+                key,
+                CachedReply(
+                    done.text,
+                    done.finish_reason,
+                    done.input_tokens,
+                    done.output_tokens,
+                    done.info.provider,
+                    done.info.model,
+                ),
+            )
         self._record(
             p,
             endpoint="chat",
@@ -485,13 +517,32 @@ class ChatService:
             tokens_in=done.input_tokens,
             tokens_out=done.output_tokens,
             cost=done.cost,
+            cache_status=status,
         )
-        headers = {
+        return self._response(p, done, status), self._headers(p, done, status)
+
+    def _headers(self, p: PreparedChat, done: Completed, cache: CacheStatus) -> dict[str, str]:
+        return {
             **p.headers,
             "X-Model-Used": f"{done.info.provider}/{done.info.model}",
-            "X-Cache": "bypass",
+            "X-Cache": cache,
         }
-        return self._response(p, done, "bypass"), headers
+
+    def _cache_key(self, p: PreparedChat) -> str:
+        r = p.provider_req
+        return cache_key(
+            p.principal.team.id,
+            {
+                "alias": p.alias,
+                "prompt": f"{p.prompt.name}@{p.prompt.version}" if p.prompt else None,
+                "messages": r.messages,
+                "max_tokens": r.max_tokens,
+                "temperature": r.temperature,
+                "stop": r.stop,
+                "schema": p.response_schema,
+                "policy": p.policy_name,
+            },
+        )
 
     # ----- chat: streaming ---------------------------------------------------------------
     async def stream(

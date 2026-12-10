@@ -5,10 +5,11 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from email.utils import format_datetime
 
-from fastapi import APIRouter, Depends, Response
+from fastapi import APIRouter, Depends, Header, Response
 from fastapi.responses import JSONResponse, StreamingResponse
 
 from gateway.api.deps import get_state, require_scope
+from gateway.api.errors import ProblemError
 from gateway.api.schemas import (
     ChatMessageIn,
     ChatRequest,
@@ -17,6 +18,7 @@ from gateway.api.schemas import (
     CompletionResponse,
 )
 from gateway.core.authn import Principal
+from gateway.core.idempotency import StoredResponse, body_fingerprint
 from gateway.service import ChatService
 from gateway.state import AppState
 
@@ -53,19 +55,51 @@ async def chat(
     response: Response,
     principal: Principal = Depends(chat_scope),
     state: AppState = Depends(get_state),
+    idempotency_key: str | None = Header(
+        default=None,
+        alias="Idempotency-Key",
+        description="Retry-safe key (non-streaming only). The first response is replayed.",
+    ),
 ) -> ChatResponse | StreamingResponse | JSONResponse:
     """Chat with a model alias, using raw messages and/or a registered prompt."""
     service = ChatService(state)
     if body.stream:
+        if idempotency_key:
+            raise ProblemError(
+                400,
+                "idempotency-not-supported",
+                "Idempotency-Key is not supported for streaming requests",
+            )
         events, headers = await service.stream(principal, body)
         return StreamingResponse(
             events,
             media_type="text/event-stream",
             headers={**headers, "Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
         )
-    result, headers = await service.complete(principal, body)
-    response.headers.update(headers)
-    return result
+    if not idempotency_key:
+        result, headers = await service.complete(principal, body)
+        response.headers.update(headers)
+        return result
+
+    store, team_id = state.idempotency, principal.team.id
+    fingerprint = body_fingerprint(body.model_dump(mode="json"))
+    replay = await store.begin(team_id, idempotency_key, fingerprint)
+    if replay is not None:
+        return JSONResponse(
+            replay.body,
+            status_code=replay.status,
+            headers={**replay.headers, "Idempotent-Replayed": "true"},
+        )
+    try:
+        result, headers = await service.complete(principal, body)
+    except BaseException:
+        await store.abandon(team_id, idempotency_key)
+        raise
+    payload = result.model_dump(mode="json")
+    await store.complete(
+        team_id, idempotency_key, fingerprint, StoredResponse(200, payload, headers)
+    )
+    return JSONResponse(payload, headers=headers)
 
 
 @router.post("/completions", response_model=CompletionResponse, deprecated=True)
