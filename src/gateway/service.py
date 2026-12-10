@@ -30,7 +30,8 @@ from gateway.api.schemas import (
 )
 from gateway.config import AliasConfig
 from gateway.core.authn import Principal
-from gateway.core.pricing import estimate_cost
+from gateway.core.pricing import estimate_cost, worst_case_cost
+from gateway.core.quota import Reservation
 from gateway.core.router import AliasNotFoundError, NoTargetsAvailableError, RouteInfo
 from gateway.db.models import RequestLog
 from gateway.obs import metrics
@@ -60,6 +61,7 @@ class PreparedChat:
     warnings: list[str] = field(default_factory=list)
     headers: dict[str, str] = field(default_factory=dict)
     decisions: list[GuardrailDecisionOut] = field(default_factory=list)
+    reservation: Reservation | None = None
     started: float = field(default_factory=time.perf_counter)
 
 
@@ -124,6 +126,52 @@ class ChatService:
             )
         return cfg
 
+    async def _enforce_limits(self, p: PreparedChat, input_tokens: int, max_out: int) -> None:
+        """Rate limit, then reserve daily tokens and spend (hard stop). Fails closed."""
+        team = p.principal.team
+        try:
+            with span("limits.check", team=team.name):
+                decision = await self.state.limiter.check(team.id, team.rpm)
+                p.headers["X-RateLimit-Limit"] = str(decision.limit)
+                p.headers["X-RateLimit-Remaining"] = str(decision.remaining)
+                if not decision.allowed:
+                    metrics.RATE_LIMITED.labels(team=team.name, reason="rpm").inc()
+                    raise ProblemError(
+                        429,
+                        "rate-limited",
+                        "Too many requests",
+                        f"Team limit is {decision.limit} requests per minute.",
+                        {"Retry-After": str(decision.retry_after_s), **p.headers},
+                    )
+                price = max(
+                    (
+                        self.state.config.models.price_for(t.provider, t.model)
+                        for t in p.alias_cfg.targets
+                    ),
+                    key=lambda pr: pr.input_per_mtok + pr.output_per_mtok,
+                )
+                tokens = input_tokens + max_out
+                p.reservation = await self.state.quotas.reserve(
+                    team, tokens, worst_case_cost(price, input_tokens, max_out)
+                )
+        except ProblemError:
+            raise
+        except Exception as exc:  # Redis down: limits cannot be checked, so refuse.
+            metrics.ERRORS.labels(type="limits_unavailable").inc()
+            raise ProblemError(
+                503,
+                "limits-unavailable",
+                "Rate limits cannot be checked right now",
+                headers={"Retry-After": "5"},
+            ) from exc
+
+    async def _settle(self, p: PreparedChat, tokens: int, cost: float) -> None:
+        if p.reservation is not None:
+            try:
+                await self.state.quotas.settle(p.reservation, tokens, cost)
+            except Exception:  # best effort; reserved amount stays counted (safe side)
+                metrics.ERRORS.labels(type="quota_settle_failed").inc()
+
     # ----- chat ----------------------------------------------------------------------
     async def prepare(self, principal: Principal, req: ChatRequest) -> PreparedChat:
         """Validate the request and build the provider request (no provider call yet)."""
@@ -153,6 +201,9 @@ class ChatService:
         )
         if cfg.deprecated:
             prepared.warnings.append(f"model alias {alias} is deprecated (sunset {cfg.sunset})")
+        # Conservative input estimate (1 token per 2 chars) so the reservation is an upper bound.
+        est_input = sum(len(m["content"]) for m in messages) // 2 + 8 * len(messages)
+        await self._enforce_limits(prepared, est_input, req.max_tokens)
         return prepared
 
     def _cost(self, provider: str, model: str, tokens_in: int, tokens_out: int) -> float:
@@ -249,6 +300,7 @@ class ChatService:
             with span("router.chat", alias=p.alias):
                 result, info = await self.state.router.chat(p.alias, p.provider_req)
         except (AliasNotFoundError, NoTargetsAvailableError, ProviderError) as exc:
+            await self._settle(p, 0, 0.0)
             problem = map_routing_error(exc)
             self._record(
                 p,
@@ -262,6 +314,7 @@ class ChatService:
             )
             raise problem from exc
         cost = self._cost(info.provider, info.model, result.input_tokens, result.output_tokens)
+        await self._settle(p, result.input_tokens + result.output_tokens, cost)
         self._record(
             p,
             endpoint="chat",
@@ -295,6 +348,7 @@ class ChatService:
         try:
             events, info = await self.state.router.stream(p.alias, p.provider_req)
         except (AliasNotFoundError, NoTargetsAvailableError, ProviderError) as exc:
+            await self._settle(p, 0, 0.0)
             problem = map_routing_error(exc)
             self._record(
                 p,
@@ -323,58 +377,71 @@ class ChatService:
             "provider": info.provider,
             "provider_model": info.model,
         }
-        yield _sse_event("meta", meta)
         parts: list[str] = []
         end: StreamEnd | None = None
+        settled = False
         try:
-            async for event in events:
-                if isinstance(event, StreamDelta):
-                    parts.append(event.text)
-                    yield _sse_event("delta", {"text": event.text})
-                else:
-                    end = event
-        except ProviderError as exc:
-            problem = map_routing_error(exc)
+            yield _sse_event("meta", meta)
+            try:
+                async for event in events:
+                    if isinstance(event, StreamDelta):
+                        parts.append(event.text)
+                        yield _sse_event("delta", {"text": event.text})
+                    else:
+                        end = event
+            except ProviderError as exc:
+                partial = estimate_tokens("".join(parts)) if parts else 0
+                await self._settle(p, partial, self._cost(info.provider, info.model, 0, partial))
+                settled = True
+                problem = map_routing_error(exc)
+                self._record(
+                    p,
+                    endpoint="chat_stream",
+                    info=info,
+                    tokens_in=0,
+                    tokens_out=partial,
+                    cost=0.0,
+                    status="error",
+                    error_type=problem.slug,
+                )
+                yield _sse_event("error", problem.to_dict())
+                return
+            text = "".join(parts)
+            tokens_in = (
+                end.input_tokens
+                if end and end.input_tokens
+                else sum(estimate_tokens(m["content"]) for m in p.provider_req.messages)
+            )
+            tokens_out = end.output_tokens if end and end.output_tokens else estimate_tokens(text)
+            cost = self._cost(info.provider, info.model, tokens_in, tokens_out)
+            await self._settle(p, tokens_in + tokens_out, cost)
+            settled = True
             self._record(
                 p,
                 endpoint="chat_stream",
                 info=info,
-                tokens_in=0,
-                tokens_out=0,
-                cost=0.0,
-                status="error",
-                error_type=problem.slug,
+                tokens_in=tokens_in,
+                tokens_out=tokens_out,
+                cost=cost,
+                status="ok",
             )
-            yield _sse_event("error", problem.to_dict())
-            return
-        text = "".join(parts)
-        tokens_in = (
-            end.input_tokens
-            if end and end.input_tokens
-            else sum(estimate_tokens(m["content"]) for m in p.provider_req.messages)
-        )
-        tokens_out = end.output_tokens if end and end.output_tokens else estimate_tokens(text)
-        cost = self._cost(info.provider, info.model, tokens_in, tokens_out)
-        self._record(
-            p,
-            endpoint="chat_stream",
-            info=info,
-            tokens_in=tokens_in,
-            tokens_out=tokens_out,
-            cost=cost,
-            status="ok",
-        )
-        final = self._response(
-            p,
-            info,
-            text,
-            end.finish_reason if end else "stop",
-            tokens_in,
-            tokens_out,
-            cost,
-            "bypass",
-        )
-        yield _sse_event("done", final.model_dump())
+            final = self._response(
+                p,
+                info,
+                text,
+                end.finish_reason if end else "stop",
+                tokens_in,
+                tokens_out,
+                cost,
+                "bypass",
+            )
+            yield _sse_event("done", final.model_dump())
+        finally:
+            if not settled:  # client went away mid-stream: count what was used so far
+                used_in = sum(estimate_tokens(m["content"]) for m in p.provider_req.messages)
+                used_out = estimate_tokens("".join(parts)) if parts else 0
+                cost = self._cost(info.provider, info.model, used_in, used_out)
+                await self._settle(p, used_in + used_out, cost)
 
     # ----- embeddings ----------------------------------------------------------------
     async def embed(
@@ -391,10 +458,12 @@ class ChatService:
             provider_req=ProviderRequest(model="", messages=[]),
             headers=deprecation_headers(cfg),
         )
+        await self._enforce_limits(p, sum(len(t) for t in inputs) // 2 + len(inputs), 0)
         try:
             with span("router.embed", alias=req.model, inputs=len(inputs)):
                 result, info = await self.state.router.embed(req.model, inputs)
         except (AliasNotFoundError, NoTargetsAvailableError, ProviderError) as exc:
+            await self._settle(p, 0, 0.0)
             problem = map_routing_error(exc)
             self._record(
                 p,
@@ -408,6 +477,7 @@ class ChatService:
             )
             raise problem from exc
         cost = self._cost(info.provider, info.model, result.input_tokens, 0)
+        await self._settle(p, result.input_tokens, cost)
         self._record(
             p,
             endpoint="embeddings",

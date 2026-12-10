@@ -13,6 +13,8 @@ from gateway.api.errors import install_error_handlers
 from gateway.api.middleware import BodySizeLimitMiddleware, RequestIdMiddleware
 from gateway.config import Settings, get_settings, load_app_config
 from gateway.core.authn import Authenticator
+from gateway.core.quota import QuotaManager
+from gateway.core.ratelimit import RateLimiter
 from gateway.core.redis_client import create_redis
 from gateway.core.router import Router
 from gateway.core.usage import UsageWriter
@@ -45,6 +47,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             auth=Authenticator(db, settings),
             router=router,
             usage=usage_writer,
+            limiter=RateLimiter(redis),
+            quotas=QuotaManager(redis),
         )
         try:
             yield

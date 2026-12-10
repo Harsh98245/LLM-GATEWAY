@@ -7,6 +7,8 @@ from typing import Any
 
 from gateway.config import AppConfig, Settings
 from gateway.core.authn import Authenticator
+from gateway.core.quota import QuotaManager
+from gateway.core.ratelimit import RateLimiter
 from gateway.core.router import Router
 from gateway.core.usage import UsageWriter
 from gateway.db.session import Database
@@ -23,3 +25,5 @@ class AppState:
     auth: Authenticator
     router: Router
     usage: UsageWriter
+    limiter: RateLimiter
+    quotas: QuotaManager

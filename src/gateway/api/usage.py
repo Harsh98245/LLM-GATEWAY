@@ -30,10 +30,20 @@ class UsageRow(BaseModel):
     cost_usd: float
 
 
+class QuotaToday(BaseModel):
+    """Today's (UTC) usage against the team's daily limits, from Redis."""
+
+    tokens_used: int
+    tokens_limit: int
+    spend_used_usd: float
+    spend_limit_usd: float
+
+
 class UsageReport(BaseModel):
     """Response of GET /v1/usage."""
 
     team: str
+    quota_today: QuotaToday | None = None
     days: int
     rows: list[UsageRow]
     total_requests: int
@@ -61,6 +71,9 @@ async def get_usage(
         if row is None:
             raise ProblemError(404, "not-found", "Team not found")
         team_id, team_name = row.id, row.name
+        team_info = await state.auth.get_team(row.id)
+    else:
+        team_info = principal.team
     since = datetime.now(UTC) - timedelta(days=days)
     day = func.date(RequestLog.created_at)
     stmt = (
@@ -93,8 +106,15 @@ async def get_usage(
         )
         for r in result
     ]
+    status = await state.quotas.status(team_info)
     return UsageReport(
         team=team_name,
+        quota_today=QuotaToday(
+            tokens_used=status.tokens_used,
+            tokens_limit=status.tokens_limit,
+            spend_used_usd=round(status.spend_used_usd, 6),
+            spend_limit_usd=status.spend_limit_usd,
+        ),
         days=days,
         rows=rows,
         total_requests=sum(r.requests for r in rows),
