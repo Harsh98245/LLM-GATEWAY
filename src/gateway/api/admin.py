@@ -1,4 +1,4 @@
-"""Admin routes (scope: admin) for teams, API keys and the audit log.
+"""Admin routes (scope: admin): teams, API keys, providers and the audit log.
 
 Prompt-registry admin routes live in ``gateway.api.admin_prompts``.
 """
@@ -332,3 +332,66 @@ async def list_audit(
         )
         for r in rows
     ]
+
+
+class ProviderStatus(BaseModel):
+    """Health view of one provider."""
+
+    name: str
+    live: bool
+    breaker_state: str
+    down: bool | None = None
+    error_rate: float | None = None
+    latency_ms: int | None = None
+
+
+class FaultsIn(BaseModel):
+    """Simulated faults for a fake provider (dev and load tests only)."""
+
+    down: bool | None = None
+    error_rate: float | None = Field(default=None, ge=0, le=1)
+    latency_ms: int | None = Field(default=None, ge=0, le=60_000)
+
+
+def _provider_status(state: AppState, name: str) -> ProviderStatus:
+    from gateway.providers.fake import FakeProvider
+
+    provider = state.router.providers[name]
+    status = ProviderStatus(
+        name=name, live=provider.live, breaker_state=state.router.breakers.get(name).state
+    )
+    if isinstance(provider, FakeProvider):
+        status.down = provider.down
+        status.error_rate = provider.error_rate
+        status.latency_ms = provider.latency_ms
+    return status
+
+
+@router.get("/providers", response_model=list[ProviderStatus])
+async def list_providers(
+    _: Principal = Depends(admin_only), state: AppState = Depends(get_state)
+) -> list[ProviderStatus]:
+    """Configured providers with circuit-breaker state (and simulated faults for fakes)."""
+    return [_provider_status(state, name) for name in sorted(state.router.providers)]
+
+
+@router.post("/providers/{name}/faults", response_model=ProviderStatus)
+async def set_provider_faults(
+    name: str,
+    body: FaultsIn,
+    principal: Principal = Depends(admin_only),
+    state: AppState = Depends(get_state),
+) -> ProviderStatus:
+    """Turn simulated faults on or off. Only for fake providers, only if fault injection is on."""
+    from gateway.providers.fake import FakeProvider
+
+    provider = state.router.providers.get(name)
+    if not state.settings.enable_fault_injection or not isinstance(provider, FakeProvider):
+        raise ProblemError(404, "not-found", "No fault-injectable provider with that name")
+    provider.set_faults(down=body.down, error_rate=body.error_rate, latency_ms=body.latency_ms)
+    async with state.db.session() as s:
+        record_audit(
+            s, principal.key_prefix, "provider.faults", name, body.model_dump(exclude_none=True)
+        )
+        await s.commit()
+    return _provider_status(state, name)

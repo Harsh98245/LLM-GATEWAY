@@ -14,7 +14,9 @@ from gateway.api.middleware import BodySizeLimitMiddleware, RequestIdMiddleware
 from gateway.config import Settings, get_settings, load_app_config
 from gateway.core.authn import Authenticator
 from gateway.core.redis_client import create_redis
+from gateway.core.router import Router
 from gateway.db.session import Database
+from gateway.providers.factory import build_providers
 from gateway.seed import seed_all
 from gateway.state import AppState
 
@@ -31,16 +33,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if settings.auto_setup:
             await db.create_all()
             await seed_all(db, settings, app_config)
+        router = Router(app_config.models, build_providers(app_config.models, settings))
         app.state.gw = AppState(
             settings=settings,
             config=app_config,
             db=db,
             redis=redis,
             auth=Authenticator(db, settings),
+            router=router,
         )
         try:
             yield
         finally:
+            await router.aclose()
             await redis.aclose()
             await db.dispose()
 

@@ -7,6 +7,7 @@ from typing import Any
 
 from gateway.config import AppConfig, Settings
 from gateway.core.authn import Authenticator
+from gateway.core.router import Router
 from gateway.db.session import Database
 
 
@@ -19,3 +20,4 @@ class AppState:
     db: Database
     redis: Any
     auth: Authenticator
+    router: Router
