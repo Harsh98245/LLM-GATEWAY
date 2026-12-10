@@ -10,7 +10,7 @@ from typing import Any
 
 from gateway.config import GuardrailPolicy, GuardrailsConfig
 from gateway.guardrails.injection import score_injection
-from gateway.guardrails.output import enforce_length, validate_json_output
+from gateway.guardrails.output import enforce_length, find_prompt_leak, validate_json_output
 from gateway.guardrails.pii import PiiMatch, PresidioDetector, detect_pii, presidio_or_none, redact
 from gateway.obs import metrics
 
@@ -154,9 +154,13 @@ class GuardrailPipeline:
         return result
 
     async def check_output(
-        self, policy_name: str, text: str, response_schema: dict[str, Any] | None
+        self,
+        policy_name: str,
+        text: str,
+        response_schema: dict[str, Any] | None,
+        system_texts: list[str] | None = None,
     ) -> OutputResult:
-        """JSON schema, personal-data leak and length checks on the model's reply."""
+        """JSON schema, system-prompt leak, personal-data leak and length checks."""
         policy = self.policy(policy_name)
         out = policy.output
         result = OutputResult(text=text)
@@ -186,6 +190,18 @@ class GuardrailPipeline:
             elif out.pii_leak_action == "block":
                 result.blocked = decision
 
+        async def prompt_leak_check() -> None:
+            if out.prompt_leak_action == "allow" or result.blocked or not system_texts:
+                return
+            lines = find_prompt_leak(result.text, system_texts)
+            if lines:
+                decision = Decision(
+                    "output", "prompt_leak", out.prompt_leak_action, {"lines": lines}
+                )
+                result.decisions.append(decision)
+                if out.prompt_leak_action == "block":
+                    result.blocked = decision
+
         async def length_check() -> None:
             result.text, truncated = enforce_length(result.text, out.max_output_chars)
             if truncated:
@@ -194,6 +210,7 @@ class GuardrailPipeline:
                 )
 
         await self._guarded(policy, "output", "json_schema", result.decisions, schema_check)
+        await self._guarded(policy, "output", "prompt_leak", result.decisions, prompt_leak_check)
         await self._guarded(policy, "output", "pii_leak", result.decisions, leak_check)
         await self._guarded(policy, "output", "length", result.decisions, length_check)
         for d in result.decisions:

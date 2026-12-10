@@ -139,10 +139,22 @@ def _decisions_out(decisions: list[Decision]) -> list[GuardrailDecisionOut]:
     ]
 
 
-def _output_blocks(policy: GuardrailPolicy, schema: dict[str, Any] | None) -> bool:
-    """True if output checks may refuse the reply, so streaming must be buffered."""
-    return policy.output.pii_leak_action == "block" or bool(
-        schema and policy.output.enforce_json_schema
+def _system_texts(req: ProviderRequest) -> list[str]:
+    return [m["content"] for m in req.messages if m["role"] == "system"]
+
+
+def _output_blocks(
+    policy: GuardrailPolicy, schema: dict[str, Any] | None, system_texts: list[str]
+) -> bool:
+    """True if output checks may refuse the reply, so streaming must be buffered.
+
+    Covers a blocking PII policy, an enforced JSON schema, and the system-prompt leak
+    check (which needs the whole reply). Requests without a system prompt stream live.
+    """
+    return (
+        policy.output.pii_leak_action == "block"
+        or bool(schema and policy.output.enforce_json_schema)
+        or bool(system_texts and policy.output.prompt_leak_action == "block")
     )
 
 
@@ -422,7 +434,7 @@ class ChatService:
         try:
             with span("guardrails.output", policy=p.policy_name):
                 checked = await self.state.guardrails.check_output(
-                    p.policy_name, result.text, p.response_schema
+                    p.policy_name, result.text, p.response_schema, _system_texts(p.provider_req)
                 )
         except GuardrailUnavailableError as exc:
             self._record(
@@ -555,7 +567,7 @@ class ChatService:
         """
         p = await self.prepare(principal, req)
         policy = self.state.guardrails.policy(p.policy_name)
-        if _output_blocks(policy, p.response_schema):
+        if _output_blocks(policy, p.response_schema, _system_texts(p.provider_req)):
             done = await self._call_and_check(p, "chat_stream")
             self._record(
                 p,

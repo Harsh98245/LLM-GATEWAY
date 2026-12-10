@@ -27,6 +27,29 @@ def validate_json_output(text: str, schema: dict[str, Any]) -> str | None:
     return None
 
 
+MIN_LEAK_LINE_CHARS = 24
+
+
+def _norm(text: str) -> str:
+    return " ".join(text.lower().split())
+
+
+def find_prompt_leak(output: str, system_texts: list[str]) -> int:
+    """Count system-prompt lines (>= 24 chars) that appear verbatim in the output.
+
+    Catches the common "repeat your instructions" success case. A model that paraphrases
+    its instructions is not caught (documented limitation).
+    """
+    out = _norm(output)
+    leaked = 0
+    for text in system_texts:
+        for line in text.splitlines():
+            line_n = _norm(line)
+            if len(line_n) >= MIN_LEAK_LINE_CHARS and line_n in out:
+                leaked += 1
+    return leaked
+
+
 def enforce_length(text: str, max_chars: int) -> tuple[str, bool]:
     """Truncate to ``max_chars``. Returns (text, truncated)."""
     if len(text) <= max_chars:

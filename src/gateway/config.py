@@ -189,6 +189,10 @@ class OutputPolicy(BaseModel):
     """All output checks for one policy."""
 
     pii_leak_action: Action = "redact"
+    prompt_leak_action: Literal["block", "flag", "allow"] = Field(
+        default="block",
+        description="What to do if the reply repeats a line of the system prompt verbatim.",
+    )
     max_output_chars: int = 8000
     enforce_json_schema: bool = True
 

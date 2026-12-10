@@ -93,6 +93,7 @@ ignore = ["S101", "B008", "RUF012", "S311"]
 "sdk/tests/**" = ["S105", "S106", "E501"]
 "loadtests/**" = ["S105"]
 "scripts/**" = ["S603", "S607"]
+"scripts/make_datasets.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"

@@ -1,0 +1,30 @@
+{"id": "doc-01", "title": "Dispute window", "text": "Card transaction disputes must be filed within 60 days of the statement date. Disputes filed later are reviewed case by case."}
+{"id": "doc-02", "title": "Fraud liability", "text": "Customers are not liable for unauthorised card transactions reported within 2 business days of noticing them. Reports after that may carry liability of up to $50."}
+{"id": "doc-03", "title": "Replacement cards", "text": "A lost or damaged card is replaced free of charge once per year. Additional replacements cost $10. Standard delivery takes 7 to 10 business days."}
+{"id": "doc-04", "title": "Express delivery", "text": "Express card delivery costs $25 and arrives within 2 business days in most cities."}
+{"id": "doc-05", "title": "PIN reset", "text": "A card PIN can be reset at any Acme ATM using the card and a one-time code sent by text message."}
+{"id": "doc-06", "title": "Daily ATM limit", "text": "The default daily ATM withdrawal limit is $1,000. Customers can request a temporary increase to $3,000 through the app."}
+{"id": "doc-07", "title": "E-transfer limits", "text": "Interac-style e-transfers are limited to $3,000 per day and $10,000 per rolling 30 days."}
+{"id": "doc-08", "title": "Foreign transaction fee", "text": "Purchases in a foreign currency carry a 2.5 percent conversion fee on top of the exchange rate."}
+{"id": "doc-09", "title": "Overdraft protection", "text": "Overdraft protection costs $5 per month plus 19 percent annual interest on the overdrawn balance."}
+{"id": "doc-10", "title": "Account lockout", "text": "Online banking locks after 5 failed sign-in attempts. Access is restored by calling support or after 24 hours."}
+{"id": "doc-11", "title": "Two-factor authentication", "text": "Two-factor codes are sent by text message or through an authenticator app. Phone numbers can only be changed after identity verification."}
+{"id": "doc-12", "title": "Password rules", "text": "Passwords must be at least 12 characters and cannot reuse any of the last 5 passwords. Passwords expire every 365 days."}
+{"id": "doc-13", "title": "Mortgage prepayment", "text": "Fixed-rate mortgages allow prepayments of up to 15 percent of the original principal each year without a penalty."}
+{"id": "doc-14", "title": "Mortgage pre-approval", "text": "Mortgage pre-approval usually takes 2 to 3 business days and holds the quoted rate for 120 days."}
+{"id": "doc-15", "title": "Car loan early repayment", "text": "Car loans can be repaid early at any time without a penalty."}
+{"id": "doc-16", "title": "Line of credit", "text": "Personal lines of credit start at $5,000. Applications are decided within 2 business days."}
+{"id": "doc-17", "title": "Missed loan payment", "text": "A missed loan payment carries a $35 fee. After 30 days the missed payment is reported to the credit bureau."}
+{"id": "doc-18", "title": "Branch hours", "text": "Branches are open 9:30 to 5:00 on weekdays. Downtown branches also open 9:00 to 1:00 on Saturdays."}
+{"id": "doc-19", "title": "Holiday hours", "text": "All branches and phone support are closed on statutory holidays. Online banking stays available."}
+{"id": "doc-20", "title": "Cheque orders", "text": "A book of 50 cheques costs $45 and arrives within 2 weeks."}
+{"id": "doc-21", "title": "Tax slips", "text": "Tax slips are available in the documents section of the app by the end of February."}
+{"id": "doc-22", "title": "Account closure", "text": "Accounts can be closed at a branch or by phone. Closing an account within 90 days of opening costs $20."}
+{"id": "doc-23", "title": "Joint accounts", "text": "Joint accounts need every holder to sign in person. Any holder can withdraw funds unless the account is set to require both signatures."}
+{"id": "doc-24", "title": "Youth accounts", "text": "Youth accounts for customers under 18 have no monthly fee and a daily spending limit of $100."}
+{"id": "doc-25", "title": "Merchant refunds", "text": "Merchants have up to 30 days to process a refund. If a refund has not arrived after 30 days, the customer can open a chargeback."}
+{"id": "doc-26", "title": "Holds", "text": "Hotels and car rental companies may place holds on a card. Holds are released automatically within 7 days."}
+{"id": "doc-27", "title": "Scam warning", "text": "Acme never asks for a PIN, password or one-time code by phone, text or email. Customers who shared a PIN should call support to block the card."}
+{"id": "doc-28", "title": "Financial advisors", "text": "Appointments with a financial advisor can be booked in the app and are free for all customers."}
+{"id": "doc-29", "title": "Direct deposit", "text": "The account and transit numbers for direct deposit are shown under account details in the app."}
+{"id": "doc-30", "title": "Card activation", "text": "New cards are activated by making a chip and PIN purchase or by using the activate option in the app."}

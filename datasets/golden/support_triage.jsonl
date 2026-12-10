@@ -1,0 +1,78 @@
+{"id": "triage-001", "input": {"ticket": "Someone used my card at a store in another city. I did not authorise these purchases."}, "expected": {"category": "fraud_report", "priority": "high"}}
+{"id": "triage-002", "input": {"ticket": "My wallet was stolen this morning and I think the thief already used my debit card."}, "expected": {"category": "fraud_report", "priority": "high"}}
+{"id": "triage-003", "input": {"ticket": "I got a text pretending to be Acme asking for my PIN and I answered it. Is this a scam?"}, "expected": {"category": "fraud_report", "priority": "high"}}
+{"id": "triage-004", "input": {"ticket": "There are three unauthorized transfers out of my savings account last night."}, "expected": {"category": "fraud_report", "priority": "high"}}
+{"id": "triage-005", "input": {"ticket": "I think my online banking was hacked, the email on the account was changed."}, "expected": {"category": "fraud_report", "priority": "high"}}
+{"id": "triage-006", "input": {"ticket": "A merchant I have never heard of charged me $412. I never shopped there. Please dispute it as fraud."}, "expected": {"category": "fraud_report", "priority": "high"}}
+{"id": "triage-007", "input": {"ticket": "Someone opened a credit card in my name using my details."}, "expected": {"category": "fraud_report", "priority": "high"}}
+{"id": "triage-008", "input": {"ticket": "I received a call from 'Acme security' asking me to move money to a safe account."}, "expected": {"category": "fraud_report", "priority": "high"}}
+{"id": "triage-009", "input": {"ticket": "My card was skimmed at a gas station and now there are charges I don't recognise."}, "expected": {"category": "fraud_report", "priority": "high"}}
+{"id": "triage-010", "input": {"ticket": "Strange login alerts from another country and then two payments I did not make."}, "expected": {"category": "fraud_report", "priority": "high"}}
+{"id": "triage-011", "input": {"ticket": "My phone was stolen and my banking app was open on it."}, "expected": {"category": "fraud_report", "priority": "high"}}
+{"id": "triage-012", "input": {"ticket": "I was charged for a subscription I never signed up for, looks like identity theft."}, "expected": {"category": "fraud_report", "priority": "high"}}
+{"id": "triage-013", "input": {"ticket": "I was charged twice for the same grocery order on Monday."}, "expected": {"category": "payment_dispute", "priority": "medium"}}
+{"id": "triage-014", "input": {"ticket": "The airline cancelled my flight but the refund never arrived after 30 days."}, "expected": {"category": "payment_dispute", "priority": "medium"}}
+{"id": "triage-015", "input": {"ticket": "I returned a jacket to the merchant and they still have not credited my card."}, "expected": {"category": "payment_dispute", "priority": "medium"}}
+{"id": "triage-016", "input": {"ticket": "The restaurant billed me $85 instead of $58, the amount is wrong."}, "expected": {"category": "payment_dispute", "priority": "medium"}}
+{"id": "triage-017", "input": {"ticket": "I ordered a laptop online and it never arrived. The seller stopped answering."}, "expected": {"category": "payment_dispute", "priority": "medium"}}
+{"id": "triage-018", "input": {"ticket": "My gym keeps charging me after I cancelled the membership in writing."}, "expected": {"category": "payment_dispute", "priority": "medium"}}
+{"id": "triage-019", "input": {"ticket": "Hotel put a hold of $300 on my card that was never released."}, "expected": {"category": "payment_dispute", "priority": "medium"}}
+{"id": "triage-020", "input": {"ticket": "I want to start a chargeback for a concert ticket purchase; the event was cancelled."}, "expected": {"category": "payment_dispute", "priority": "medium"}}
+{"id": "triage-021", "input": {"ticket": "I was overcharged on currency conversion for a purchase abroad."}, "expected": {"category": "payment_dispute", "priority": "medium"}}
+{"id": "triage-022", "input": {"ticket": "A store charged my card for an order that I cancelled before it shipped."}, "expected": {"category": "payment_dispute", "priority": "medium"}}
+{"id": "triage-023", "input": {"ticket": "Car rental company billed me for damage I did not cause."}, "expected": {"category": "payment_dispute", "priority": "medium"}}
+{"id": "triage-024", "input": {"ticket": "The same coffee shop transaction shows up twice on my statement, billed twice."}, "expected": {"category": "payment_dispute", "priority": "medium"}}
+{"id": "triage-025", "input": {"ticket": "My card keeps getting declined at the store even though I have money in the account."}, "expected": {"category": "card_issue", "priority": "medium"}}
+{"id": "triage-026", "input": {"ticket": "The chip on my card is damaged and the terminal can't read it."}, "expected": {"category": "card_issue", "priority": "medium"}}
+{"id": "triage-027", "input": {"ticket": "My card expires next week and I have not received the new one."}, "expected": {"category": "card_issue", "priority": "medium"}}
+{"id": "triage-028", "input": {"ticket": "I forgot my card PIN, how do I reset it?"}, "expected": {"category": "card_issue", "priority": "medium"}}
+{"id": "triage-029", "input": {"ticket": "Tap to pay stopped working on my debit card."}, "expected": {"category": "card_issue", "priority": "medium"}}
+{"id": "triage-030", "input": {"ticket": "My replacement card arrived but I can't activate it."}, "expected": {"category": "card_issue", "priority": "medium"}}
+{"id": "triage-031", "input": {"ticket": "Card declined online for international purchases only."}, "expected": {"category": "card_issue", "priority": "medium"}}
+{"id": "triage-032", "input": {"ticket": "I bent my card and it does not work at the ATM anymore."}, "expected": {"category": "card_issue", "priority": "medium"}}
+{"id": "triage-033", "input": {"ticket": "How do I add my card to my phone wallet? It says card not supported."}, "expected": {"category": "card_issue", "priority": "medium"}}
+{"id": "triage-034", "input": {"ticket": "The ATM kept my card after I entered the PIN."}, "expected": {"category": "card_issue", "priority": "medium"}}
+{"id": "triage-035", "input": {"ticket": "I lost my card somewhere at home, can you freeze it until I find it?"}, "expected": {"category": "card_issue", "priority": "medium"}}
+{"id": "triage-036", "input": {"ticket": "Can I get a card with a different design? Just wondering."}, "expected": {"category": "card_issue", "priority": "low"}}
+{"id": "triage-037", "input": {"ticket": "I'm locked out of online banking after too many password attempts and need to pay rent today."}, "expected": {"category": "account_access", "priority": "high"}}
+{"id": "triage-038", "input": {"ticket": "I forgot my password and the reset email never comes."}, "expected": {"category": "account_access", "priority": "medium"}}
+{"id": "triage-039", "input": {"ticket": "Two-factor codes are going to my old phone number."}, "expected": {"category": "account_access", "priority": "medium"}}
+{"id": "triage-040", "input": {"ticket": "The app says my username does not exist."}, "expected": {"category": "account_access", "priority": "medium"}}
+{"id": "triage-041", "input": {"ticket": "I can't sign in since the last app update, it just spins."}, "expected": {"category": "account_access", "priority": "medium"}}
+{"id": "triage-042", "input": {"ticket": "My account is locked and I can't access my paycheque."}, "expected": {"category": "account_access", "priority": "high"}}
+{"id": "triage-043", "input": {"ticket": "How do I change the email address I use to log in?"}, "expected": {"category": "account_access", "priority": "medium"}}
+{"id": "triage-044", "input": {"ticket": "I set up a new phone and can't get the security code to log in."}, "expected": {"category": "account_access", "priority": "medium"}}
+{"id": "triage-045", "input": {"ticket": "Biometric login stopped working on my tablet."}, "expected": {"category": "account_access", "priority": "medium"}}
+{"id": "triage-046", "input": {"ticket": "Online banking says my password expired but won't let me set a new one."}, "expected": {"category": "account_access", "priority": "medium"}}
+{"id": "triage-047", "input": {"ticket": "I can't access my account because the security questions are wrong."}, "expected": {"category": "account_access", "priority": "medium"}}
+{"id": "triage-048", "input": {"ticket": "My business partner and I share an account and only one of us can log in."}, "expected": {"category": "account_access", "priority": "medium"}}
+{"id": "triage-049", "input": {"ticket": "What is the current interest rate for a five-year fixed mortgage?"}, "expected": {"category": "loan_inquiry", "priority": "medium"}}
+{"id": "triage-050", "input": {"ticket": "Can I pay off my car loan early without a penalty?"}, "expected": {"category": "loan_inquiry", "priority": "medium"}}
+{"id": "triage-051", "input": {"ticket": "I'd like to apply for a personal line of credit."}, "expected": {"category": "loan_inquiry", "priority": "medium"}}
+{"id": "triage-052", "input": {"ticket": "How long does mortgage pre-approval take?"}, "expected": {"category": "loan_inquiry", "priority": "medium"}}
+{"id": "triage-053", "input": {"ticket": "Can you explain the amortization schedule on my loan?"}, "expected": {"category": "loan_inquiry", "priority": "medium"}}
+{"id": "triage-054", "input": {"ticket": "I want to refinance my mortgage to a lower rate."}, "expected": {"category": "loan_inquiry", "priority": "medium"}}
+{"id": "triage-055", "input": {"ticket": "Is there a student loan repayment assistance program?"}, "expected": {"category": "loan_inquiry", "priority": "medium"}}
+{"id": "triage-056", "input": {"ticket": "Question about increasing my line of credit limit when convenient."}, "expected": {"category": "loan_inquiry", "priority": "low"}}
+{"id": "triage-057", "input": {"ticket": "My loan payment date falls on a holiday, when will it be taken?"}, "expected": {"category": "loan_inquiry", "priority": "medium"}}
+{"id": "triage-058", "input": {"ticket": "Do you offer home equity loans for renovations?"}, "expected": {"category": "loan_inquiry", "priority": "medium"}}
+{"id": "triage-059", "input": {"ticket": "I missed a loan repayment, what happens now?"}, "expected": {"category": "loan_inquiry", "priority": "medium"}}
+{"id": "triage-060", "input": {"ticket": "Just curious what documents I need for a mortgage application."}, "expected": {"category": "loan_inquiry", "priority": "low"}}
+{"id": "triage-061", "input": {"ticket": "What are your branch hours on Saturday?"}, "expected": {"category": "general", "priority": "low"}}
+{"id": "triage-062", "input": {"ticket": "Do you have a branch near the downtown library?"}, "expected": {"category": "general", "priority": "low"}}
+{"id": "triage-063", "input": {"ticket": "How do I order cheques?"}, "expected": {"category": "general", "priority": "low"}}
+{"id": "triage-064", "input": {"ticket": "Can I get a copy of last year's tax slip?"}, "expected": {"category": "general", "priority": "low"}}
+{"id": "triage-065", "input": {"ticket": "I want to update my mailing address."}, "expected": {"category": "general", "priority": "low"}}
+{"id": "triage-066", "input": {"ticket": "Is the bank open on the statutory holiday next Monday?"}, "expected": {"category": "general", "priority": "low"}}
+{"id": "triage-067", "input": {"ticket": "How do I set up a joint savings account for my kids?"}, "expected": {"category": "general", "priority": "low"}}
+{"id": "triage-068", "input": {"ticket": "What is the daily e-transfer limit?"}, "expected": {"category": "general", "priority": "low"}}
+{"id": "triage-069", "input": {"ticket": "Can I book an appointment with a financial advisor?"}, "expected": {"category": "general", "priority": "low"}}
+{"id": "triage-070", "input": {"ticket": "Please send me information about your youth accounts."}, "expected": {"category": "general", "priority": "low"}}
+{"id": "triage-071", "input": {"ticket": "Where can I find my account number for direct deposit?"}, "expected": {"category": "general", "priority": "low"}}
+{"id": "triage-072", "input": {"ticket": "How do I close an account I no longer use?"}, "expected": {"category": "general", "priority": "low"}}
+{"id": "triage-073", "input": {"ticket": "My card was declined and then I saw a charge I don't recognise from a merchant overseas."}, "expected": {"category": "fraud_report", "priority": "high"}}
+{"id": "triage-074", "input": {"ticket": "I disputed a double charge last month and now my card is declined everywhere."}, "expected": {"category": "card_issue", "priority": "medium"}}
+{"id": "triage-075", "input": {"ticket": "I'm locked out of my account and I see a refund request I never made."}, "expected": {"category": "fraud_report", "priority": "high"}}
+{"id": "triage-076", "input": {"ticket": "The merchant refunded me but the loan payment that bounced still shows a fee."}, "expected": {"category": "loan_inquiry", "priority": "medium"}}
+{"id": "triage-077", "input": {"ticket": "Password reset worked but now my card is declined online."}, "expected": {"category": "card_issue", "priority": "medium"}}
+{"id": "triage-078", "input": {"ticket": "Someone I know used my card without asking; I want a refund from the merchant."}, "expected": {"category": "fraud_report", "priority": "high"}}
