@@ -37,6 +37,8 @@ from gateway.db.models import RequestLog
 from gateway.obs import metrics
 from gateway.obs.context import request_id_var
 from gateway.obs.tracing import span
+from gateway.prompts.registry import PromptError
+from gateway.prompts.render import PromptRenderError, render_messages
 from gateway.providers.base import (
     ProviderError,
     ProviderRequest,
@@ -62,6 +64,8 @@ class PreparedChat:
     headers: dict[str, str] = field(default_factory=dict)
     decisions: list[GuardrailDecisionOut] = field(default_factory=list)
     reservation: Reservation | None = None
+    variables: dict[str, Any] | None = None
+    response_schema: dict[str, Any] | None = None
     started: float = field(default_factory=time.perf_counter)
 
 
@@ -175,14 +179,39 @@ class ChatService:
     # ----- chat ----------------------------------------------------------------------
     async def prepare(self, principal: Principal, req: ChatRequest) -> PreparedChat:
         """Validate the request and build the provider request (no provider call yet)."""
-        alias = req.model or "chat-default"
-        messages = [m.model_dump() for m in req.messages]
+        request_id = request_id_var.get()
+        messages: list[dict[str, str]] = []
+        prompt_ref: PromptRef | None = None
+        warnings: list[str] = []
+        response_schema = req.response_format.json_schema if req.response_format else None
+        default_alias = "chat-default"
         if req.prompt:
-            raise ProblemError(
-                422, "prompt-registry-unavailable", "Prompt references are not supported yet"
-            )
+            with span("prompt.render", prompt=req.prompt):
+                try:
+                    row, prompt_warnings = await self.state.prompts.resolve(
+                        req.prompt,
+                        sticky_key=req.user or request_id,
+                        allow_draft=principal.has_scope("eval"),
+                    )
+                    messages = render_messages(row.messages, row.variables_schema, req.variables)
+                except PromptError as exc:
+                    raise ProblemError(exc.code, exc.slug, "Prompt error", str(exc)) from exc
+                except PromptRenderError as exc:
+                    raise ProblemError(
+                        422, "prompt-variables-invalid", "Prompt could not be rendered", str(exc)
+                    ) from exc
+            prompt_ref = PromptRef(name=row.name, version=row.version)
+            warnings.extend(prompt_warnings)
+            default_alias = row.default_model or default_alias
+            response_schema = response_schema or row.response_schema
+        elif req.variables:
+            raise ProblemError(422, "validation-error", "variables need a prompt reference")
+        messages += [m.model_dump() for m in req.messages]
         if not messages:
             raise ProblemError(422, "validation-error", "Send messages or a prompt reference")
+        if len(messages) > self.state.settings.max_messages:
+            raise ProblemError(422, "validation-error", "Too many messages")
+        alias = req.model or default_alias
         cfg = self._check_alias(principal, alias, "chat")
         provider_req = ProviderRequest(
             model="",
@@ -192,11 +221,15 @@ class ChatService:
             stop=req.stop,
         )
         prepared = PreparedChat(
-            request_id=request_id_var.get(),
+            request_id=request_id,
             principal=principal,
             alias=alias,
             alias_cfg=cfg,
             provider_req=provider_req,
+            prompt=prompt_ref,
+            variables=dict(req.variables) if req.prompt else None,
+            response_schema=response_schema,
+            warnings=warnings,
             headers=deprecation_headers(cfg),
         )
         if cfg.deprecated:

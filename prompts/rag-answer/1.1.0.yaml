@@ -1,0 +1,36 @@
+name: rag-answer
+version: 1.1.0
+status: draft
+author: platform-team
+change_note: >
+  DELIBERATELY DEGRADED candidate (drops the grounding instruction) used to show that
+  faithfulness falls when the model is not told to stick to the context. Never activate.
+default_model: chat-default
+variables_schema:
+  type: object
+  required: [question, passages]
+  additionalProperties: false
+  properties:
+    question: { type: string, minLength: 1, maxLength: 1000 }
+    passages:
+      type: array
+      maxItems: 10
+      items:
+        type: object
+        required: [id, text]
+        properties:
+          id: { type: string }
+          text: { type: string, maxLength: 4000 }
+messages:
+  - role: system
+    content: You are a helpful insurance assistant. Answer the customer's question.
+  - role: user
+    content: |
+      Context:
+      {% for p in passages %}[{{ p.id }}] {{ p.text }}
+      {% endfor %}
+      Question: {{ question }}
+examples:
+  - variables:
+      question: Is flood damage covered?
+      passages: [{ id: doc-02, text: Flood damage is covered only with the flood add-on. }]

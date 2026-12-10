@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 
-from gateway.api import admin, auth, chat, embeddings, models, usage
+from gateway.api import admin, admin_prompts, auth, chat, embeddings, models, usage
 from gateway.api.errors import install_error_handlers
 from gateway.api.middleware import BodySizeLimitMiddleware, RequestIdMiddleware
 from gateway.config import Settings, get_settings, load_app_config
@@ -19,6 +19,7 @@ from gateway.core.redis_client import create_redis
 from gateway.core.router import Router
 from gateway.core.usage import UsageWriter
 from gateway.db.session import Database
+from gateway.prompts.registry import PromptRegistry
 from gateway.providers.factory import build_providers
 from gateway.seed import seed_all
 from gateway.state import AppState
@@ -49,6 +50,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             usage=usage_writer,
             limiter=RateLimiter(redis),
             quotas=QuotaManager(redis),
+            prompts=PromptRegistry(db),
         )
         try:
             yield
@@ -71,7 +73,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_request_bytes)
     app.add_middleware(RequestIdMiddleware)
 
-    for module in (auth, chat, embeddings, models, usage, admin):
+    for module in (auth, chat, embeddings, models, usage, admin, admin_prompts):
         app.include_router(module.router)
 
     @app.get("/healthz", tags=["ops"])

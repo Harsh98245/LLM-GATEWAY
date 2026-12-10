@@ -1,0 +1,22 @@
+name: support-summary
+version: 1.0.0
+status: active
+author: platform-team
+change_note: Short neutral summary of a support conversation for the agent hand-off note.
+default_model: chat-fast
+variables_schema:
+  type: object
+  required: [conversation]
+  additionalProperties: false
+  properties:
+    conversation: { type: string, minLength: 1, maxLength: 8000 }
+    tone: { type: string, enum: [neutral, friendly], default: neutral }
+messages:
+  - role: system
+    content: |
+      Summarize the support conversation for a human agent in at most two sentences.
+      Use a {{ tone | default("neutral") }} tone. Never include card numbers, emails or phone numbers.
+  - role: user
+    content: "{{ conversation }}"
+examples:
+  - variables: { conversation: "Customer: my transfer is late. Agent: it will arrive tomorrow." }

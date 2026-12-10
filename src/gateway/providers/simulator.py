@@ -120,6 +120,7 @@ CATEGORIES: dict[str, tuple[str, ...]] = {
         "didn't make",
         "did not make",
         "stolen",
+        "stole",
         "suspicious",
         "scam",
         "phishing",
@@ -249,7 +250,8 @@ def classify_ticket(text: str) -> tuple[str, str, str]:
     """Rule-based (category, priority, runner-up category) for a support ticket."""
     low = text.lower()
     scores = {cat: sum(low.count(k) for k in kws) for cat, kws in CATEGORIES.items()}
-    ranked = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))
+    order = list(CATEGORIES)  # ties go to the earlier (more serious) category
+    ranked = sorted(scores.items(), key=lambda kv: (-kv[1], order.index(kv[0])))
     best = ranked[0][0] if ranked[0][1] > 0 else "general"
     runner = ranked[1][0] if ranked[1][1] > 0 else CONFUSION[best]
     if any(k in low for k in HIGH_PRIORITY):

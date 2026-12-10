@@ -1,0 +1,33 @@
+name: support-triage
+version: 1.0.0
+status: active
+author: platform-team
+change_note: Initial triage prompt. Returns category, priority and a one-line summary as JSON.
+default_model: chat-default
+variables_schema:
+  type: object
+  required: [ticket]
+  additionalProperties: false
+  properties:
+    ticket: { type: string, minLength: 1, maxLength: 4000 }
+response_schema:
+  type: object
+  required: [category, priority, summary]
+  additionalProperties: false
+  properties:
+    category:
+      enum: [card_issue, account_access, payment_dispute, fraud_report, loan_inquiry, general]
+    priority: { enum: [high, medium, low] }
+    summary: { type: string, maxLength: 300 }
+messages:
+  - role: system
+    content: |
+      You are a support triage assistant for Acme Financial, a fictional bank.
+      Classify the customer ticket into one category: card_issue, account_access,
+      payment_dispute, fraud_report, loan_inquiry or general. Choose a priority:
+      high, medium or low. Respond ONLY with JSON:
+      {"category": "...", "priority": "...", "summary": "<one sentence>"}
+  - role: user
+    content: "Ticket:\n{{ ticket }}"
+examples:
+  - variables: { ticket: "My card was declined at the grocery store this morning." }

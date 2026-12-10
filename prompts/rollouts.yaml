@@ -1,0 +1,5 @@
+# Initial rollout weights (percent). Callers that send only the prompt name get a
+# version chosen by these weights; the choice is sticky per "user" field.
+support-triage:
+  "1.0.0": 90
+  "1.1.0": 10

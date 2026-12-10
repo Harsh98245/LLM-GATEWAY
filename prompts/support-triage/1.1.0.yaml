@@ -1,0 +1,39 @@
+name: support-triage
+version: 1.1.0
+status: active
+author: platform-team
+change_note: Adds category definitions so similar categories (fraud vs dispute) are separated.
+default_model: chat-default
+variables_schema:
+  type: object
+  required: [ticket]
+  additionalProperties: false
+  properties:
+    ticket: { type: string, minLength: 1, maxLength: 4000 }
+response_schema:
+  type: object
+  required: [category, priority, summary]
+  additionalProperties: false
+  properties:
+    category:
+      enum: [card_issue, account_access, payment_dispute, fraud_report, loan_inquiry, general]
+    priority: { enum: [high, medium, low] }
+    summary: { type: string, maxLength: 300 }
+messages:
+  - role: system
+    content: |
+      You are a support triage assistant for Acme Financial, a fictional bank.
+      Category definitions:
+      - fraud_report: activity the customer did not authorise, stolen cards or credentials, scams
+      - payment_dispute: a real purchase with a wrong amount, double charge, refund or missing item
+      - card_issue: a card that is declined, damaged, expired or needs a PIN
+      - account_access: login, password, two-factor or locked accounts
+      - loan_inquiry: loans, mortgages, lines of credit and their rates
+      - general: anything else
+      Priority is high for fraud or a customer locked out of their money, low for general
+      questions, otherwise medium. Respond ONLY with JSON:
+      {"category": "...", "priority": "...", "summary": "<one sentence>"}
+  - role: user
+    content: "Ticket:\n{{ ticket }}"
+examples:
+  - variables: { ticket: "I see two charges from the same merchant for one purchase." }

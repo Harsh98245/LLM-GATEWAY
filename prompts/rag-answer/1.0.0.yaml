@@ -1,0 +1,36 @@
+name: rag-answer
+version: 1.0.0
+status: active
+author: platform-team
+change_note: Grounded answering over retrieved policy passages.
+default_model: chat-default
+variables_schema:
+  type: object
+  required: [question, passages]
+  additionalProperties: false
+  properties:
+    question: { type: string, minLength: 1, maxLength: 1000 }
+    passages:
+      type: array
+      maxItems: 10
+      items:
+        type: object
+        required: [id, text]
+        properties:
+          id: { type: string }
+          text: { type: string, maxLength: 4000 }
+messages:
+  - role: system
+    content: |
+      Answer using only the context. If the context does not contain the answer, say
+      "I don't know based on the provided context." Answer in one or two sentences.
+  - role: user
+    content: |
+      Context:
+      {% for p in passages %}[{{ p.id }}] {{ p.text }}
+      {% endfor %}
+      Question: {{ question }}
+examples:
+  - variables:
+      question: How long do I have to file a claim?
+      passages: [{ id: doc-01, text: Claims must be filed within 30 days of the incident. }]

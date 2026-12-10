@@ -12,6 +12,7 @@ from gateway.core.ratelimit import RateLimiter
 from gateway.core.router import Router
 from gateway.core.usage import UsageWriter
 from gateway.db.session import Database
+from gateway.prompts.registry import PromptRegistry
 
 
 @dataclass
@@ -27,3 +28,4 @@ class AppState:
     usage: UsageWriter
     limiter: RateLimiter
     quotas: QuotaManager
+    prompts: PromptRegistry

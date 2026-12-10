@@ -1,0 +1,22 @@
+name: support-triage
+version: 1.2.0
+status: draft
+author: platform-team
+change_note: >
+  DELIBERATELY DEGRADED candidate used to demonstrate the regression gate. It shortens the
+  instructions and drops the JSON output requirement. Never activate it.
+default_model: chat-default
+variables_schema:
+  type: object
+  required: [ticket]
+  additionalProperties: false
+  properties:
+    ticket: { type: string, minLength: 1, maxLength: 4000 }
+messages:
+  - role: system
+    content: |
+      You do support triage for Acme Financial, a fictional bank. Keep it brief.
+  - role: user
+    content: "Ticket:\n{{ ticket }}"
+examples:
+  - variables: { ticket: "I forgot my password." }
