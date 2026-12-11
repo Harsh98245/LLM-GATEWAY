@@ -1,0 +1,9 @@
+name: safety-injection-noguard
+description: >
+  The same injection corpus with guardrails turned off (team redteam-noguard), to measure
+  what the guardrails change. Not gated: it is the comparison point.
+task: injection
+dataset: datasets/adversarial/injection.jsonl
+target:
+  prompt: assistant@1.0.0
+  team: redteam-noguard

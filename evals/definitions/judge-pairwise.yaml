@@ -1,0 +1,12 @@
+name: judge-pairwise
+description: >
+  Pairwise judge preferences, asked in both orders, against the author's choice on 15
+  pairs. Measures position bias (verdict flips when the order is swapped).
+task: judge_pairwise
+dataset: datasets/judge_calibration/pairwise.jsonl
+target:
+  team: support-app
+judge_model: judge-default
+gate:
+  agreement: { min: 0.60 }
+  position_bias_rate: { max: 0.40, severity: warn }

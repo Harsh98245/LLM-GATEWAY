@@ -507,6 +507,7 @@ class ChatService:
                     RouteInfo(cached.provider, cached.model, attempts=0, fallback_used=False),
                 )
                 self._record(p, endpoint="chat", info=done.info, cache_status="hit")
+                await self._capture(p, done.text)
                 return self._response(p, done, "hit"), self._headers(p, done, "hit")
             status = "miss"
         done = await self._call_and_check(p, "chat")
@@ -531,7 +532,25 @@ class ChatService:
             cost=done.cost,
             cache_status=status,
         )
+        await self._capture(p, done.text)
         return self._response(p, done, status), self._headers(p, done, status)
+
+    async def _capture(self, p: PreparedChat, text: str) -> None:
+        """Keep the redacted payload for the feedback loop (best effort)."""
+        candidate = await self.state.traces.capture(
+            {
+                "request_id": p.request_id,
+                "team_id": p.principal.team.id,
+                "prompt_name": p.prompt.name if p.prompt else None,
+                "prompt_version": p.prompt.version if p.prompt else None,
+                "model_alias": p.alias,
+                "variables": p.variables,
+                "messages": p.provider_req.messages,
+                "output": text,
+            }
+        )
+        if candidate is not None:
+            self.state.usage.add(candidate)
 
     def _headers(self, p: PreparedChat, done: Completed, cache: CacheStatus) -> dict[str, str]:
         return {
@@ -583,6 +602,7 @@ class ChatService:
                 "X-Cache": "bypass",
                 "X-Stream-Buffered": "true",
             }
+            await self._capture(p, done.text)
             return self._buffered_sse(p, done), headers
         try:
             events, info = await self.state.router.stream(p.alias, p.provider_req)
@@ -721,6 +741,7 @@ class ChatService:
                 cost,
                 info,
             )
+            await self._capture(p, final_text)
             yield _sse_event("done", self._response(p, done, "bypass").model_dump())
         finally:
             if not settled:  # the client went away mid-stream: count what was used so far

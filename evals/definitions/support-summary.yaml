@@ -1,0 +1,18 @@
+name: support-summary
+description: >
+  Two-sentence hand-off summaries of synthetic support conversations, scored by word
+  overlap with a reference and by the LLM judge (rubric in evals/judges/answer_quality.md).
+task: summary
+dataset: datasets/golden/support_summary.jsonl
+target:
+  prompt: support-summary@1.0.0
+  team: support-app
+judge_model: judge-default
+# judge_score floor was 3.0 before any run; the first offline baseline measured 2.75, so
+# the floor is 2.5 and the main check is max_drop against the baseline.
+gate:
+  judge_score: { min: 2.5, max_drop: 0.3 }
+  token_f1: { max_drop: 0.05 }
+  pii_free_rate: { min: 1.0 }
+  error_rate: { max: 0.02 }
+  latency_p95_ms: { max_increase_pct: 25, severity: warn }

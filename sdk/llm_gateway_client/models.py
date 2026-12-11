@@ -116,6 +116,7 @@ class StreamEvent(_Model):
 class FeedbackResponse(_Model):
     """Response of POST /v1/feedback."""
 
-    id: int
+    id: str
     request_id: str
+    rating: str
     stored_as_candidate: bool = False

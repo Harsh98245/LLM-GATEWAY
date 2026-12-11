@@ -178,12 +178,11 @@ class GatewayClient:
     def feedback(
         self,
         request_id: str,
-        score: int,
-        comment: str | None = None,
-        label: str | None = None,
+        rating: str,
+        comment: str = "",
     ) -> FeedbackResponse:
-        """POST /v1/feedback: rate a response (1 bad .. 5 good)."""
-        body = {"request_id": request_id, "score": score, "comment": comment, "label": label}
+        """POST /v1/feedback: rate a response "up" or "down" (down queues it for review)."""
+        body = {"request_id": request_id, "rating": rating, "comment": comment}
         r = self._send(
             "POST", "/v1/feedback", json={k: v for k, v in body.items() if v is not None}
         )

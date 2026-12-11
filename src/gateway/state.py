@@ -12,6 +12,7 @@ from gateway.core.idempotency import IdempotencyStore
 from gateway.core.quota import QuotaManager
 from gateway.core.ratelimit import RateLimiter
 from gateway.core.router import Router
+from gateway.core.traces import TraceStore
 from gateway.core.usage import UsageWriter
 from gateway.db.session import Database
 from gateway.guardrails.pipeline import GuardrailPipeline
@@ -35,3 +36,4 @@ class AppState:
     guardrails: GuardrailPipeline
     cache: ResponseCache
     idempotency: IdempotencyStore
+    traces: TraceStore

@@ -10,7 +10,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, Response
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 
-from gateway.api import admin, admin_prompts, auth, chat, embeddings, models, usage
+from gateway.api import admin, admin_prompts, auth, chat, embeddings, feedback, models, usage
 from gateway.api.errors import ProblemError, install_error_handlers
 from gateway.api.middleware import BodySizeLimitMiddleware, RequestIdMiddleware
 from gateway.config import Settings, get_settings, load_app_config
@@ -21,6 +21,7 @@ from gateway.core.quota import QuotaManager
 from gateway.core.ratelimit import RateLimiter
 from gateway.core.redis_client import create_redis
 from gateway.core.router import Router
+from gateway.core.traces import TraceStore
 from gateway.core.usage import UsageWriter
 from gateway.db.session import Database
 from gateway.guardrails.pipeline import GuardrailPipeline, classifier_from_router
@@ -64,6 +65,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             ),
             cache=ResponseCache(redis, settings.cache_ttl_seconds),
             idempotency=IdempotencyStore(redis, settings.idempotency_ttl_seconds),
+            traces=TraceStore(
+                redis, settings.trace_payload_ttl_seconds, settings.trace_sample_rate
+            ),
         )
         try:
             yield
@@ -89,8 +93,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(TracingMiddleware)
     app.add_middleware(RequestIdMiddleware)
 
-    for module in (auth, chat, embeddings, models, usage, admin, admin_prompts):
+    for module in (auth, chat, embeddings, feedback, models, usage, admin, admin_prompts):
         app.include_router(module.router)
+    app.include_router(feedback.admin_router)
 
     @app.get("/healthz", tags=["ops"])
     async def healthz() -> dict[str, str]:

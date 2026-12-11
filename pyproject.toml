@@ -94,6 +94,7 @@ ignore = ["S101", "B008", "RUF012", "S311"]
 "loadtests/**" = ["S105"]
 "scripts/**" = ["S603", "S607"]
 "scripts/make_datasets.py" = ["E501"]
+"src/evalkit/report.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"

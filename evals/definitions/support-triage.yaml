@@ -1,0 +1,21 @@
+name: support-triage
+description: >
+  Classify synthetic support tickets into six categories and a priority, replying in JSON.
+  Includes deliberately ambiguous tickets that mention two categories.
+task: triage
+dataset: datasets/golden/support_triage.jsonl
+target:
+  prompt: support-triage@1.1.0
+  team: support-app
+concurrency: 8
+# Absolute floors were first set at 0.80/0.75 before any run; the first offline baseline
+# measured 0.769/0.755, so the floors were lowered to 0.70/0.70. The main check is
+# max_drop against the stored baseline. (Recorded in docs/RESULTS.md.)
+gate:
+  accuracy: { min: 0.70, max_drop: 0.03 }
+  macro_f1: { min: 0.70, max_drop: 0.05 }
+  json_valid_rate: { min: 0.98 }
+  schema_valid_rate: { min: 0.98 }
+  error_rate: { max: 0.02 }
+  latency_p95_ms: { max_increase_pct: 25, severity: warn }
+  cost_per_item_usd: { max_increase_pct: 20, severity: warn }

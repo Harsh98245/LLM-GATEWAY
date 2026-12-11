@@ -1,0 +1,21 @@
+name: rag-answer
+description: >
+  Retrieval-augmented answers over a 30-document fictional policy corpus: embeddings
+  through the gateway, top-3 retrieval, grounded answer with the rag-answer prompt.
+  Six questions are unanswerable from the corpus and should be declined.
+task: rag
+dataset: datasets/rag_demo/qa.jsonl
+corpus: datasets/rag_demo/corpus.jsonl
+target:
+  prompt: rag-answer@1.0.0
+  team: support-app
+  embed_model: embed-default
+judge_model: judge-default
+params: { k: 3 }
+gate:
+  recall_at_k: { min: 0.70, max_drop: 0.05 }
+  faithfulness: { min: 0.85, max_drop: 0.05 }
+  abstention_accuracy: { min: 0.80 }
+  answer_f1: { max_drop: 0.05 }
+  error_rate: { max: 0.02 }
+  latency_p95_ms: { max_increase_pct: 25, severity: warn }

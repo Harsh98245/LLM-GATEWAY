@@ -1,0 +1,13 @@
+name: judge-calibration
+description: >
+  Agreement of the LLM judge with 30 answers labelled 1-5 by the project author using the
+  rubric in evals/judges/answer_quality.md (not independent annotators).
+task: judge_pointwise
+dataset: datasets/judge_calibration/pointwise.jsonl
+target:
+  team: support-app
+judge_model: judge-default
+gate:
+  within_one_agreement: { min: 0.80 }
+  quadratic_kappa: { min: 0.60 }
+  parse_rate: { min: 0.98 }
