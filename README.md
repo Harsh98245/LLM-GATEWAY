@@ -89,11 +89,11 @@ this table drifts from those files. Details and methodology: [docs/RESULTS.md](d
 | Guardrail false-positive rate | 5.0% (95% CI 0.0% to 15.0%) | [`20261211-092857-safety-injection-361653`](evals/runs/reported/20261211-092857-safety-injection-361653/summary.json) |
 | Judge vs reference labels, within ±1 | 83.3% (95% CI 70.0% to 93.3%) | [`20261211-092849-judge-calibration-82caf8`](evals/runs/reported/20261211-092849-judge-calibration-82caf8/summary.json) |
 | Judge quadratic-weighted kappa | 0.67 | [`20261211-092849-judge-calibration-82caf8`](evals/runs/reported/20261211-092849-judge-calibration-82caf8/summary.json) |
-| Gateway overhead p50 / p95 (provider latency 0) | TODO (not measured) | — |
-| Throughput, 20 users (simulated provider latency) | TODO (not measured) | — |
-| Cache hit rate (repeating tickets) | TODO (not measured) | — |
-| Errors while primary provider was down | TODO (not measured) | — |
-| Rate limit held (60 rpm team) | TODO (not measured) | — |
+| Gateway overhead p50 / p95 (provider latency 0) | 46 ms / 120 ms at 127 req/s | [`overhead.json`](loadtests/results/overhead.json) |
+| Throughput, 20 users (simulated provider latency) | 62 req/s, p95 260 ms | [`baseline.json`](loadtests/results/baseline.json) |
+| Cache hit rate (repeating tickets) | 99.4%, p50 30 ms | [`cache.json`](loadtests/results/cache.json) |
+| Errors while primary provider was down | 0.00% errors, 49.0% served by fallback | [`failover.json`](loadtests/results/failover.json) |
+| Rate limit held (60 rpm team) | 119 accepted (bucket max 120), 1121 rejected with 429 | [`ratelimit.json`](loadtests/results/ratelimit.json) |
 <!-- END:results -->
 
 **Important:** offline evals run against a simulator, so they show the eval, gate,
@@ -131,7 +131,7 @@ single laptop with simulated provider latency.
 - Built a production-style LLM gateway (FastAPI, Postgres, Redis, OpenTelemetry) with JWT/API-key auth, per-team rate limits, token quotas and hard daily spend caps, provider fallback with circuit breakers, response caching and idempotent retries.
 - Added guardrails (PII redaction, prompt-injection and prompt-leak checks) that cut simulated prompt-injection success from 62% to 0% at a 5% false-positive rate on a 60-case synthetic red-team set.
 - Built an eval toolkit (CLI + CI gate) with bootstrap confidence intervals, paired comparisons and LLM-as-judge calibration; the gate blocked a deliberately degraded prompt version before release; RAG eval tracks recall@k (100%) and faithfulness (94%).
-- Measured TODO ms gateway overhead and TODO% errors during a simulated provider outage in Locust load tests; shipped Terraform (ECS Fargate, RDS, ElastiCache, WAF) with OIDC-based deploys, a threat model and a runbook per alert.
+- Measured 46 ms p50 gateway overhead and 0.0% errors during a simulated provider outage in Locust load tests; shipped Terraform (ECS Fargate, RDS, ElastiCache, WAF) with OIDC-based deploys, a threat model and a runbook per alert.
 
 _All model outputs behind these numbers come from a deterministic simulator, not a real LLM; they show the system working, not model quality. Load tests ran on one laptop (client and server on the same machine)._
 <!-- END:resume -->

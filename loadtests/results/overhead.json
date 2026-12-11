@@ -1,0 +1,29 @@
+{
+  "scenario": "overhead",
+  "description": "Provider latency set to 0 ms: gateway's own per-request cost (auth, limits, guardrails, routing, usage logging).",
+  "recorded_at": "2026-12-11T09:31:25.344622+00:00",
+  "environment": {
+    "target": "docker compose on the developer laptop (1 uvicorn worker, Postgres, Redis)",
+    "providers": "fake (simulated latency; no real model calls)",
+    "client_and_server_same_machine": true,
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.4"
+  },
+  "requests": 7476,
+  "failures": 0,
+  "rps": 126.68753071271833,
+  "latency_ms": {
+    "p50": 46.0,
+    "p95": 120.0,
+    "p99": 190.0,
+    "avg": 54.1,
+    "max": 441.1782999522984
+  },
+  "counters": {
+    "status_200": 7476,
+    "model_fake-primary/fake-large": 7476,
+    "cache_bypass": 7476
+  },
+  "users": 20,
+  "duration_s": 60
+}

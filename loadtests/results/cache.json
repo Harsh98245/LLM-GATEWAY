@@ -1,0 +1,31 @@
+{
+  "scenario": "cache",
+  "description": "Cache-enabled chat over 20 repeating tickets, 20 users.",
+  "recorded_at": "2026-12-11T09:34:29.713775+00:00",
+  "environment": {
+    "target": "docker compose on the developer laptop (1 uvicorn worker, Postgres, Redis)",
+    "providers": "fake (simulated latency; no real model calls)",
+    "client_and_server_same_machine": true,
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.4"
+  },
+  "requests": 8401,
+  "failures": 0,
+  "rps": 141.95383735472143,
+  "latency_ms": {
+    "p50": 30.0,
+    "p95": 89.0,
+    "p99": 160.0,
+    "avg": 37.7,
+    "max": 448.42459983192384
+  },
+  "counters": {
+    "status_200": 8401,
+    "model_fake-primary/fake-large": 8401,
+    "cache_miss": 52,
+    "cache_hit": 8349
+  },
+  "users": 20,
+  "duration_s": 60,
+  "cache_hit_rate": 0.993810260683252
+}

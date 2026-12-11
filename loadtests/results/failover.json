@@ -1,0 +1,50 @@
+{
+  "scenario": "failover",
+  "description": "fake-primary taken down for the middle half of the run; the router falls back to fake-secondary.",
+  "recorded_at": "2026-12-11T09:36:33.131307+00:00",
+  "environment": {
+    "target": "docker compose on the developer laptop (1 uvicorn worker, Postgres, Redis)",
+    "providers": "fake (simulated latency; no real model calls)",
+    "client_and_server_same_machine": true,
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.4"
+  },
+  "requests": 3390,
+  "failures": 0,
+  "rps": 57.16570250966675,
+  "latency_ms": {
+    "p50": 240.0,
+    "p95": 300.0,
+    "p99": 410.0,
+    "avg": 243.7,
+    "max": 793.8628001138568
+  },
+  "counters": {
+    "status_200": 3390,
+    "model_fake-primary/fake-large": 1729,
+    "cache_bypass": 3390,
+    "model_fake-secondary/fake-large": 1661
+  },
+  "users": 20,
+  "duration_s": 60,
+  "served_by": {
+    "fake-primary/fake-large": 1729,
+    "fake-secondary/fake-large": 1661
+  },
+  "fallback_share": 0.48997050147492627,
+  "error_rate": 0.0,
+  "timeline": [
+    {
+      "t_s": 15.0,
+      "event": "fake-primary down"
+    },
+    {
+      "t_s": 45.0,
+      "event": "fake-primary restored"
+    }
+  ],
+  "breakers_after": {
+    "fake-primary": "closed",
+    "fake-secondary": "closed"
+  }
+}

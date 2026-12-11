@@ -1,0 +1,29 @@
+{
+  "scenario": "baseline",
+  "description": "Non-cached chat, 20 concurrent users, provider latency 200 ms (simulated).",
+  "recorded_at": "2026-12-11T09:32:26.814298+00:00",
+  "environment": {
+    "target": "docker compose on the developer laptop (1 uvicorn worker, Postgres, Redis)",
+    "providers": "fake (simulated latency; no real model calls)",
+    "client_and_server_same_machine": true,
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.4"
+  },
+  "requests": 3650,
+  "failures": 0,
+  "rps": 61.662524403972334,
+  "latency_ms": {
+    "p50": 220.0,
+    "p95": 260.0,
+    "p99": 330.0,
+    "avg": 219.2,
+    "max": 414.76959991268814
+  },
+  "counters": {
+    "status_200": 3650,
+    "model_fake-primary/fake-large": 3650,
+    "cache_bypass": 3650
+  },
+  "users": 20,
+  "duration_s": 60
+}

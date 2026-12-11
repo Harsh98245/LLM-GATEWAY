@@ -1,0 +1,29 @@
+{
+  "scenario": "saturation",
+  "description": "Same as baseline with 50 users: more demand than one uvicorn worker can serve, to show where queueing starts.",
+  "recorded_at": "2026-12-11T09:33:28.289817+00:00",
+  "environment": {
+    "target": "docker compose on the developer laptop (1 uvicorn worker, Postgres, Redis)",
+    "providers": "fake (simulated latency; no real model calls)",
+    "client_and_server_same_machine": true,
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.4"
+  },
+  "requests": 7785,
+  "failures": 0,
+  "rps": 131.20987096295906,
+  "latency_ms": {
+    "p50": 270.0,
+    "p95": 370.0,
+    "p99": 470.0,
+    "avg": 274.3,
+    "max": 624.2606998421252
+  },
+  "counters": {
+    "status_200": 7785,
+    "model_fake-primary/fake-large": 7785,
+    "cache_bypass": 7785
+  },
+  "users": 50,
+  "duration_s": 60
+}

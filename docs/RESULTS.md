@@ -26,11 +26,11 @@ No live-provider result is reported because none was run.
 | Guardrail false-positive rate | 5.0% (95% CI 0.0% to 15.0%) | [`20261211-092857-safety-injection-361653`](../evals/runs/reported/20261211-092857-safety-injection-361653/summary.json) |
 | Judge vs reference labels, within ±1 | 83.3% (95% CI 70.0% to 93.3%) | [`20261211-092849-judge-calibration-82caf8`](../evals/runs/reported/20261211-092849-judge-calibration-82caf8/summary.json) |
 | Judge quadratic-weighted kappa | 0.67 | [`20261211-092849-judge-calibration-82caf8`](../evals/runs/reported/20261211-092849-judge-calibration-82caf8/summary.json) |
-| Gateway overhead p50 / p95 (provider latency 0) | TODO (not measured) | — |
-| Throughput, 20 users (simulated provider latency) | TODO (not measured) | — |
-| Cache hit rate (repeating tickets) | TODO (not measured) | — |
-| Errors while primary provider was down | TODO (not measured) | — |
-| Rate limit held (60 rpm team) | TODO (not measured) | — |
+| Gateway overhead p50 / p95 (provider latency 0) | 46 ms / 120 ms at 127 req/s | [`overhead.json`](../loadtests/results/overhead.json) |
+| Throughput, 20 users (simulated provider latency) | 62 req/s, p95 260 ms | [`baseline.json`](../loadtests/results/baseline.json) |
+| Cache hit rate (repeating tickets) | 99.4%, p50 30 ms | [`cache.json`](../loadtests/results/cache.json) |
+| Errors while primary provider was down | 0.00% errors, 49.0% served by fallback | [`failover.json`](../loadtests/results/failover.json) |
+| Rate limit held (60 rpm team) | 119 accepted (bucket max 120), 1121 rejected with 429 | [`ratelimit.json`](../loadtests/results/ratelimit.json) |
 
 ## Evals
 
@@ -239,4 +239,22 @@ Files: [`evals/runs/reported/20261211-092908-support-triage-7f50db/`](../evals/r
 
 ## Load tests
 
-TODO (not measured): run `make up` then `make loadtest`.
+| Scenario | Users | Duration | Requests | Failures | req/s | p50 | p95 | p99 | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| [baseline](../loadtests/results/baseline.json) | 20 | 60 s | 3650 | 0 | 61.7 | 220 ms | 260 ms | 330 ms |  |
+| [cache](../loadtests/results/cache.json) | 20 | 60 s | 8401 | 0 | 142.0 | 30 ms | 89 ms | 160 ms | hit rate 99.4% |
+| [failover](../loadtests/results/failover.json) | 20 | 60 s | 3390 | 0 | 57.2 | 240 ms | 300 ms | 410 ms | error rate 0.00%, fallback share 49.0% |
+| [overhead](../loadtests/results/overhead.json) | 20 | 60 s | 7476 | 0 | 126.7 | 46 ms | 120 ms | 190 ms |  |
+| [ratelimit](../loadtests/results/ratelimit.json) | 5 | 60 s | 1240 | 0 | 20.9 | 9 ms | 220 ms | 250 ms | accepted 119 / bucket max 120.0, 429s 1121 |
+| [saturation](../loadtests/results/saturation.json) | 50 | 60 s | 7785 | 0 | 131.2 | 270 ms | 370 ms | 470 ms |  |
+
+Environment: docker compose on the developer laptop (1 uvicorn worker, Postgres, Redis); providers: fake (simulated latency; no real model calls); client and server on the same machine: True; Windows-11-10.0.26200-SP0, Python 3.12.4.
+
+Scenario descriptions:
+
+- **baseline**: Non-cached chat, 20 concurrent users, provider latency 200 ms (simulated).
+- **cache**: Cache-enabled chat over 20 repeating tickets, 20 users.
+- **failover**: fake-primary taken down for the middle half of the run; the router falls back to fake-secondary.
+- **overhead**: Provider latency set to 0 ms: gateway's own per-request cost (auth, limits, guardrails, routing, usage logging).
+- **ratelimit**: 5 users sending ~25 req/s to a team limited to 60 requests per minute (token bucket, burst = 60).
+- **saturation**: Same as baseline with 50 users: more demand than one uvicorn worker can serve, to show where queueing starts.

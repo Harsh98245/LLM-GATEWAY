@@ -1,0 +1,35 @@
+{
+  "scenario": "ratelimit",
+  "description": "5 users sending ~25 req/s to a team limited to 60 requests per minute (token bucket, burst = 60).",
+  "recorded_at": "2026-12-11T09:35:31.202578+00:00",
+  "environment": {
+    "target": "docker compose on the developer laptop (1 uvicorn worker, Postgres, Redis)",
+    "providers": "fake (simulated latency; no real model calls)",
+    "client_and_server_same_machine": true,
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.4"
+  },
+  "requests": 1240,
+  "failures": 0,
+  "rps": 20.876647925463434,
+  "latency_ms": {
+    "p50": 9.0,
+    "p95": 220.0,
+    "p99": 250.0,
+    "avg": 29.4,
+    "max": 300.5743999965489
+  },
+  "counters": {
+    "status_200": 119,
+    "model_fake-primary/fake-large": 119,
+    "cache_bypass": 119,
+    "status_429": 1121
+  },
+  "users": 5,
+  "duration_s": 60,
+  "accepted": 119,
+  "rejected_429": 1121,
+  "share_429": 0.9040322580645161,
+  "limit_rpm": 60,
+  "max_allowed_by_bucket": 120.0
+}
