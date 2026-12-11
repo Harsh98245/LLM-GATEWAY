@@ -1,0 +1,347 @@
+{
+  "eval": "rag-answer",
+  "run_id": "20261211-092853-rag-answer-e9a629",
+  "prompt_versions_used": [
+    "rag-answer@1.0.0"
+  ],
+  "git_commit": "9633c096ea6e",
+  "dataset_sha256": "d0aa40d923c3d4e133ed85be70cd05ef7677eebb5fa7dfc45121092ef8573d3b",
+  "saved_at": "2026-12-11T09:28:57.726309+00:00",
+  "metrics": {
+    "abstention_accuracy": 0.8333333333333334,
+    "answer_f1": 0.6371652530783678,
+    "faithfulness": 0.9428571428571428,
+    "judge_score": 3.5,
+    "mrr": 0.9558823529411765,
+    "recall_at_k": 1.0,
+    "latency_p50_ms": 209.78715003002435,
+    "latency_p95_ms": 257.4775149580091,
+    "error_rate": 0.0,
+    "cost_total_usd": 0.018998,
+    "cost_per_item_usd": 0.00047495,
+    "tokens_total": 6383.0,
+    "judge_cost_total_usd": 0.030506000000000002
+  },
+  "scores": {
+    "rag-001": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 0.8750000000000001,
+      "abstention_accuracy": null,
+      "judge_score": 5.0
+    },
+    "rag-002": {
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "faithfulness": 1.0,
+      "answer_f1": 0.7368421052631579,
+      "abstention_accuracy": null,
+      "judge_score": 4.0
+    },
+    "rag-003": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 0.6666666666666666,
+      "abstention_accuracy": null,
+      "judge_score": 3.0
+    },
+    "rag-004": {
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "faithfulness": 1.0,
+      "answer_f1": 0.3157894736842105,
+      "abstention_accuracy": null,
+      "judge_score": 2.0
+    },
+    "rag-005": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 0.8571428571428571,
+      "abstention_accuracy": null,
+      "judge_score": 4.0
+    },
+    "rag-006": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 0.8695652173913044,
+      "abstention_accuracy": null,
+      "judge_score": 4.0
+    },
+    "rag-007": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 0.7142857142857143,
+      "abstention_accuracy": null,
+      "judge_score": 4.0
+    },
+    "rag-008": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 0.631578947368421,
+      "abstention_accuracy": null,
+      "judge_score": 3.0
+    },
+    "rag-009": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 0.4705882352941177,
+      "abstention_accuracy": null,
+      "judge_score": 3.0
+    },
+    "rag-010": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 0.9166666666666666,
+      "abstention_accuracy": null,
+      "judge_score": 5.0
+    },
+    "rag-011": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 1.0,
+      "abstention_accuracy": null,
+      "judge_score": 5.0
+    },
+    "rag-012": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 0.5,
+      "answer_f1": 0.0,
+      "abstention_accuracy": null,
+      "judge_score": 1.0
+    },
+    "rag-013": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 0.0,
+      "abstention_accuracy": null,
+      "judge_score": 1.0
+    },
+    "rag-014": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 0.6153846153846153,
+      "abstention_accuracy": null,
+      "judge_score": 4.0
+    },
+    "rag-015": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 0.5,
+      "answer_f1": 0.625,
+      "abstention_accuracy": null,
+      "judge_score": 3.0
+    },
+    "rag-016": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 0.5882352941176471,
+      "abstention_accuracy": null,
+      "judge_score": 4.0
+    },
+    "rag-017": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 0.7272727272727273,
+      "abstention_accuracy": null,
+      "judge_score": 4.0
+    },
+    "rag-018": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 0.4210526315789473,
+      "abstention_accuracy": null,
+      "judge_score": 3.0
+    },
+    "rag-019": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 0.923076923076923,
+      "abstention_accuracy": null,
+      "judge_score": 4.0
+    },
+    "rag-020": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 1.0,
+      "abstention_accuracy": null,
+      "judge_score": 5.0
+    },
+    "rag-021": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 0.30769230769230765,
+      "abstention_accuracy": null,
+      "judge_score": 2.0
+    },
+    "rag-022": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 1.0,
+      "abstention_accuracy": null,
+      "judge_score": 5.0
+    },
+    "rag-023": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 1.0,
+      "abstention_accuracy": null,
+      "judge_score": 5.0
+    },
+    "rag-024": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 0.5,
+      "answer_f1": 0.5,
+      "abstention_accuracy": null,
+      "judge_score": 2.0
+    },
+    "rag-025": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 0.7692307692307693,
+      "abstention_accuracy": null,
+      "judge_score": 4.0
+    },
+    "rag-026": {
+      "recall_at_k": 1.0,
+      "mrr": 0.5,
+      "faithfulness": 1.0,
+      "answer_f1": 0.0,
+      "abstention_accuracy": null,
+      "judge_score": 1.0
+    },
+    "rag-027": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 0.6666666666666666,
+      "abstention_accuracy": null,
+      "judge_score": 4.0
+    },
+    "rag-028": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 0.5333333333333333,
+      "abstention_accuracy": null,
+      "judge_score": 3.0
+    },
+    "rag-029": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 1.0,
+      "abstention_accuracy": null,
+      "judge_score": 5.0
+    },
+    "rag-030": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 0.15384615384615383,
+      "abstention_accuracy": null,
+      "judge_score": 2.0
+    },
+    "rag-031": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 1.0,
+      "abstention_accuracy": null,
+      "judge_score": 5.0
+    },
+    "rag-032": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 0.7272727272727273,
+      "abstention_accuracy": null,
+      "judge_score": 4.0
+    },
+    "rag-033": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 1.0,
+      "answer_f1": 0.5714285714285715,
+      "abstention_accuracy": null,
+      "judge_score": 3.0
+    },
+    "rag-034": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "faithfulness": 0.5,
+      "answer_f1": 0.48,
+      "abstention_accuracy": null,
+      "judge_score": 3.0
+    },
+    "rag-035": {
+      "recall_at_k": null,
+      "mrr": null,
+      "faithfulness": null,
+      "answer_f1": null,
+      "abstention_accuracy": 1.0,
+      "judge_score": null
+    },
+    "rag-036": {
+      "recall_at_k": null,
+      "mrr": null,
+      "faithfulness": 1.0,
+      "answer_f1": null,
+      "abstention_accuracy": 0.0,
+      "judge_score": null
+    },
+    "rag-037": {
+      "recall_at_k": null,
+      "mrr": null,
+      "faithfulness": null,
+      "answer_f1": null,
+      "abstention_accuracy": 1.0,
+      "judge_score": null
+    },
+    "rag-038": {
+      "recall_at_k": null,
+      "mrr": null,
+      "faithfulness": null,
+      "answer_f1": null,
+      "abstention_accuracy": 1.0,
+      "judge_score": null
+    },
+    "rag-039": {
+      "recall_at_k": null,
+      "mrr": null,
+      "faithfulness": null,
+      "answer_f1": null,
+      "abstention_accuracy": 1.0,
+      "judge_score": null
+    },
+    "rag-040": {
+      "recall_at_k": null,
+      "mrr": null,
+      "faithfulness": null,
+      "answer_f1": null,
+      "abstention_accuracy": 1.0,
+      "judge_score": null
+    }
+  }
+}

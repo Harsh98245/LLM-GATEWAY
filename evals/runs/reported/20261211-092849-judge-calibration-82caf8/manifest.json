@@ -1,0 +1,64 @@
+{
+  "run_id": "20261211-092849-judge-calibration-82caf8",
+  "label": "baseline",
+  "eval": "judge-calibration",
+  "task": "judge_pointwise",
+  "description": "Agreement of the LLM judge with 30 answers labelled 1-5 by the project author using the rubric in evals/judges/answer_quality.md (not independent annotators).\n",
+  "definition_fingerprint": "9bf0fe36ee67",
+  "definition": {
+    "name": "judge-calibration",
+    "description": "Agreement of the LLM judge with 30 answers labelled 1-5 by the project author using the rubric in evals/judges/answer_quality.md (not independent annotators).\n",
+    "task": "judge_pointwise",
+    "dataset": "datasets/judge_calibration/pointwise.jsonl",
+    "corpus": null,
+    "target": {
+      "prompt": null,
+      "model": null,
+      "team": "support-app",
+      "embed_model": "embed-default"
+    },
+    "judge_model": "judge-default",
+    "params": {},
+    "concurrency": 8,
+    "gate": {
+      "within_one_agreement": {
+        "min": 0.8,
+        "max": null,
+        "max_drop": null,
+        "max_increase": null,
+        "max_increase_pct": null,
+        "severity": "fail"
+      },
+      "quadratic_kappa": {
+        "min": 0.6,
+        "max": null,
+        "max_drop": null,
+        "max_increase": null,
+        "max_increase_pct": null,
+        "severity": "fail"
+      },
+      "parse_rate": {
+        "min": 0.98,
+        "max": null,
+        "max_drop": null,
+        "max_increase": null,
+        "max_increase_pct": null,
+        "severity": "fail"
+      }
+    }
+  },
+  "prompt_requested": null,
+  "prompt_versions_used": [],
+  "models_used": [],
+  "dataset": "datasets/judge_calibration/pointwise.jsonl",
+  "dataset_sha256": "7a14f0a6324e224bc4381d89cb5952308bd7a497e427303a28475e668112cac3",
+  "examples": 30,
+  "limit": null,
+  "gateway_mode": "in-process",
+  "providers": "fake (deterministic simulator)",
+  "git_commit": "9633c096ea6e",
+  "evalkit_version": "0.1.0",
+  "python": "3.12.4",
+  "started_at": "2026-12-11T09:28:49.181644+00:00",
+  "duration_s": 2.84
+}

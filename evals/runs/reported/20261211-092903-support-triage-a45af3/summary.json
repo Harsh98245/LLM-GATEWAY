@@ -1,0 +1,128 @@
+{
+  "metrics": {
+    "accuracy": {
+      "value": 0.7692307692307693,
+      "ci95": [
+        0.6666666666666666,
+        0.8589743589743589
+      ],
+      "n": 78,
+      "kind": "mean"
+    },
+    "json_valid_rate": {
+      "value": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 78,
+      "kind": "mean"
+    },
+    "priority_accuracy": {
+      "value": 0.7564102564102564,
+      "ci95": [
+        0.6538461538461539,
+        0.8461538461538461
+      ],
+      "n": 78,
+      "kind": "mean"
+    },
+    "schema_valid_rate": {
+      "value": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 78,
+      "kind": "mean"
+    },
+    "macro_f1": {
+      "value": 0.7554063669580912,
+      "ci95": null,
+      "n": 78,
+      "kind": "aggregate"
+    },
+    "latency_p50_ms": {
+      "value": 216.147750033997,
+      "ci95": null,
+      "n": 78,
+      "kind": "ops"
+    },
+    "latency_p95_ms": {
+      "value": 255.66297004697847,
+      "ci95": null,
+      "n": 78,
+      "kind": "ops"
+    },
+    "error_rate": {
+      "value": 0.0,
+      "ci95": null,
+      "n": 78,
+      "kind": "ops"
+    },
+    "cost_total_usd": {
+      "value": 0.05836,
+      "ci95": null,
+      "n": 78,
+      "kind": "ops"
+    },
+    "cost_per_item_usd": {
+      "value": 0.0007482051282051282,
+      "ci95": null,
+      "n": 78,
+      "kind": "ops"
+    },
+    "tokens_total": {
+      "value": 18052.0,
+      "ci95": null,
+      "n": 78,
+      "kind": "ops"
+    },
+    "judge_cost_total_usd": {
+      "value": 0.0,
+      "ci95": null,
+      "n": 78,
+      "kind": "ops"
+    }
+  },
+  "errors": {},
+  "n": 78,
+  "details": {
+    "per_class_f1": {
+      "account_access": 0.9166666666666666,
+      "card_issue": 0.7567567567567568,
+      "fraud_report": 0.5,
+      "general": 0.8275862068965517,
+      "loan_inquiry": 0.9600000000000001,
+      "payment_dispute": 0.5714285714285715
+    },
+    "confusion": {
+      "account_access": {
+        "account_access": 11,
+        "card_issue": 1
+      },
+      "card_issue": {
+        "card_issue": 14
+      },
+      "fraud_report": {
+        "account_access": 1,
+        "card_issue": 5,
+        "fraud_report": 5,
+        "general": 2,
+        "payment_dispute": 2
+      },
+      "general": {
+        "general": 12
+      },
+      "loan_inquiry": {
+        "loan_inquiry": 12,
+        "payment_dispute": 1
+      },
+      "payment_dispute": {
+        "card_issue": 3,
+        "general": 3,
+        "payment_dispute": 6
+      }
+    }
+  }
+}

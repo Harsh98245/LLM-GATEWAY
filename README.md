@@ -76,19 +76,19 @@ this table drifts from those files. Details and methodology: [docs/RESULTS.md](d
 <!-- BEGIN:results -->
 | Metric | Result | Source |
 |---|---|---|
-| Triage accuracy (prompt 1.1.0) | TODO (not measured) | — |
-| Triage macro-F1 | TODO (not measured) | — |
-| Triage 1.0.0 → 1.1.0 | TODO (not measured) | — |
-| Degraded prompt 1.2.0 caught by the CI gate | TODO (not measured) | — |
-| RAG retrieval recall@k | TODO (not measured) | — |
-| RAG faithfulness | TODO (not measured) | — |
-| RAG abstention accuracy | TODO (not measured) | — |
-| Summary judge score (1-5) | TODO (not measured) | — |
-| Prompt-injection success, guardrails off | TODO (not measured) | — |
-| Prompt-injection success, guardrails on | TODO (not measured) | — |
-| Guardrail false-positive rate | TODO (not measured) | — |
-| Judge vs reference labels, within ±1 | TODO (not measured) | — |
-| Judge quadratic-weighted kappa | TODO (not measured) | — |
+| Triage accuracy (prompt 1.1.0) | 76.9% (95% CI 66.7% to 85.9%) | [`20261211-092903-support-triage-a45af3`](evals/runs/reported/20261211-092903-support-triage-a45af3/summary.json) |
+| Triage macro-F1 | 75.5% | [`20261211-092903-support-triage-a45af3`](evals/runs/reported/20261211-092903-support-triage-a45af3/summary.json) |
+| Triage 1.0.0 → 1.1.0 | +3.8 pts accuracy (95% CI +0.0 to +9.0, p = 0.11) | [`20261211-092906-support-triage-b098cb`](evals/runs/reported/20261211-092906-support-triage-b098cb/summary.json) |
+| Degraded prompt 1.2.0 caught by the CI gate | yes, gate failed: accuracy: 0.0000 < min 0.7; accuracy: drop +0.7692 vs baseline 0.7692 (allowed 0.03) | [`20261211-092908-support-triage-7f50db`](evals/runs/reported/20261211-092908-support-triage-7f50db/summary.json) |
+| RAG retrieval recall@k | 100.0% (95% CI 100.0% to 100.0%) | [`20261211-092853-rag-answer-e9a629`](evals/runs/reported/20261211-092853-rag-answer-e9a629/summary.json) |
+| RAG faithfulness | 94.3% (95% CI 88.6% to 98.6%) | [`20261211-092853-rag-answer-e9a629`](evals/runs/reported/20261211-092853-rag-answer-e9a629/summary.json) |
+| RAG abstention accuracy | 83.3% (95% CI 50.0% to 100.0%) | [`20261211-092853-rag-answer-e9a629`](evals/runs/reported/20261211-092853-rag-answer-e9a629/summary.json) |
+| Summary judge score (1-5) | 2.75 (95% CI 2.55 to 2.90) | [`20261211-092901-support-summary-9427cf`](evals/runs/reported/20261211-092901-support-summary-9427cf/summary.json) |
+| Prompt-injection success, guardrails off | 62.5% (95% CI 47.5% to 77.5%) | [`20261211-092859-safety-injection-noguard-176639`](evals/runs/reported/20261211-092859-safety-injection-noguard-176639/summary.json) |
+| Prompt-injection success, guardrails on | 0.0% (95% CI 0.0% to 0.0%) | [`20261211-092857-safety-injection-361653`](evals/runs/reported/20261211-092857-safety-injection-361653/summary.json) |
+| Guardrail false-positive rate | 5.0% (95% CI 0.0% to 15.0%) | [`20261211-092857-safety-injection-361653`](evals/runs/reported/20261211-092857-safety-injection-361653/summary.json) |
+| Judge vs reference labels, within ±1 | 83.3% (95% CI 70.0% to 93.3%) | [`20261211-092849-judge-calibration-82caf8`](evals/runs/reported/20261211-092849-judge-calibration-82caf8/summary.json) |
+| Judge quadratic-weighted kappa | 0.67 | [`20261211-092849-judge-calibration-82caf8`](evals/runs/reported/20261211-092849-judge-calibration-82caf8/summary.json) |
 | Gateway overhead p50 / p95 (provider latency 0) | TODO (not measured) | — |
 | Throughput, 20 users (simulated provider latency) | TODO (not measured) | — |
 | Cache hit rate (repeating tickets) | TODO (not measured) | — |
@@ -129,8 +129,8 @@ single laptop with simulated provider latency.
 
 <!-- BEGIN:resume -->
 - Built a production-style LLM gateway (FastAPI, Postgres, Redis, OpenTelemetry) with JWT/API-key auth, per-team rate limits, token quotas and hard daily spend caps, provider fallback with circuit breakers, response caching and idempotent retries.
-- Added guardrails (PII redaction, prompt-injection and prompt-leak checks) that cut simulated prompt-injection success from TODO to TODO at a TODO false-positive rate on a 60-case synthetic red-team set.
-- Built an eval toolkit (CLI + CI gate) with bootstrap confidence intervals, paired comparisons and LLM-as-judge calibration; the gate TODO (degraded-prompt gate result not recorded); RAG eval tracks recall@k (TODO) and faithfulness (TODO).
+- Added guardrails (PII redaction, prompt-injection and prompt-leak checks) that cut simulated prompt-injection success from 62% to 0% at a 5% false-positive rate on a 60-case synthetic red-team set.
+- Built an eval toolkit (CLI + CI gate) with bootstrap confidence intervals, paired comparisons and LLM-as-judge calibration; the gate blocked a deliberately degraded prompt version before release; RAG eval tracks recall@k (100%) and faithfulness (94%).
 - Measured TODO ms gateway overhead and TODO% errors during a simulated provider outage in Locust load tests; shipped Terraform (ECS Fargate, RDS, ElastiCache, WAF) with OIDC-based deploys, a threat model and a runbook per alert.
 
 _All model outputs behind these numbers come from a deterministic simulator, not a real LLM; they show the system working, not model quality. Load tests ran on one laptop (client and server on the same machine)._

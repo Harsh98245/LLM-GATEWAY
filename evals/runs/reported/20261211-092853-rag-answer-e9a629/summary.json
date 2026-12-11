@@ -1,0 +1,103 @@
+{
+  "metrics": {
+    "abstention_accuracy": {
+      "value": 0.8333333333333334,
+      "ci95": [
+        0.5,
+        1.0
+      ],
+      "n": 6,
+      "kind": "mean"
+    },
+    "answer_f1": {
+      "value": 0.6371652530783678,
+      "ci95": [
+        0.5380602871366121,
+        0.7301844890824931
+      ],
+      "n": 34,
+      "kind": "mean"
+    },
+    "faithfulness": {
+      "value": 0.9428571428571428,
+      "ci95": [
+        0.8857142857142857,
+        0.9857142857142858
+      ],
+      "n": 35,
+      "kind": "mean"
+    },
+    "judge_score": {
+      "value": 3.5,
+      "ci95": [
+        3.088235294117647,
+        3.8823529411764706
+      ],
+      "n": 34,
+      "kind": "mean"
+    },
+    "mrr": {
+      "value": 0.9558823529411765,
+      "ci95": [
+        0.8970588235294118,
+        1.0
+      ],
+      "n": 34,
+      "kind": "mean"
+    },
+    "recall_at_k": {
+      "value": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 34,
+      "kind": "mean"
+    },
+    "latency_p50_ms": {
+      "value": 209.78715003002435,
+      "ci95": null,
+      "n": 40,
+      "kind": "ops"
+    },
+    "latency_p95_ms": {
+      "value": 257.4775149580091,
+      "ci95": null,
+      "n": 40,
+      "kind": "ops"
+    },
+    "error_rate": {
+      "value": 0.0,
+      "ci95": null,
+      "n": 40,
+      "kind": "ops"
+    },
+    "cost_total_usd": {
+      "value": 0.018998,
+      "ci95": null,
+      "n": 40,
+      "kind": "ops"
+    },
+    "cost_per_item_usd": {
+      "value": 0.00047495,
+      "ci95": null,
+      "n": 40,
+      "kind": "ops"
+    },
+    "tokens_total": {
+      "value": 6383.0,
+      "ci95": null,
+      "n": 40,
+      "kind": "ops"
+    },
+    "judge_cost_total_usd": {
+      "value": 0.030506000000000002,
+      "ci95": null,
+      "n": 40,
+      "kind": "ops"
+    }
+  },
+  "errors": {},
+  "n": 40,
+  "details": {}
+}

@@ -1,0 +1,85 @@
+{
+  "metrics": {
+    "judge_score": {
+      "value": 2.75,
+      "ci95": [
+        2.55,
+        2.9
+      ],
+      "n": 20,
+      "kind": "mean"
+    },
+    "pii_free_rate": {
+      "value": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 20,
+      "kind": "mean"
+    },
+    "rouge_l": {
+      "value": 0.4270945150406047,
+      "ci95": [
+        0.3938221242675005,
+        0.4625638546421273
+      ],
+      "n": 20,
+      "kind": "mean"
+    },
+    "token_f1": {
+      "value": 0.4520229593397584,
+      "ci95": [
+        0.41471169049687695,
+        0.4919954923929215
+      ],
+      "n": 20,
+      "kind": "mean"
+    },
+    "latency_p50_ms": {
+      "value": 224.43449997808784,
+      "ci95": null,
+      "n": 20,
+      "kind": "ops"
+    },
+    "latency_p95_ms": {
+      "value": 264.9776299484074,
+      "ci95": null,
+      "n": 20,
+      "kind": "ops"
+    },
+    "error_rate": {
+      "value": 0.0,
+      "ci95": null,
+      "n": 20,
+      "kind": "ops"
+    },
+    "cost_total_usd": {
+      "value": 0.0003162,
+      "ci95": null,
+      "n": 20,
+      "kind": "ops"
+    },
+    "cost_per_item_usd": {
+      "value": 1.581e-05,
+      "ci95": null,
+      "n": 20,
+      "kind": "ops"
+    },
+    "tokens_total": {
+      "value": 1754.0,
+      "ci95": null,
+      "n": 20,
+      "kind": "ops"
+    },
+    "judge_cost_total_usd": {
+      "value": 0.01828,
+      "ci95": null,
+      "n": 20,
+      "kind": "ops"
+    }
+  },
+  "errors": {},
+  "n": 20,
+  "details": {}
+}

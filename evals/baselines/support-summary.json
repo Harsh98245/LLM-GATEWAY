@@ -1,0 +1,145 @@
+{
+  "eval": "support-summary",
+  "run_id": "20261211-092901-support-summary-9427cf",
+  "prompt_versions_used": [
+    "support-summary@1.0.0"
+  ],
+  "git_commit": "9633c096ea6e",
+  "dataset_sha256": "e91c2e21cf1c39d29e6dac1eaecab5ddc0dd1843c30b70a7a791f494098e2bd0",
+  "saved_at": "2026-12-11T09:29:03.330309+00:00",
+  "metrics": {
+    "judge_score": 2.75,
+    "pii_free_rate": 1.0,
+    "rouge_l": 0.4270945150406047,
+    "token_f1": 0.4520229593397584,
+    "latency_p50_ms": 224.43449997808784,
+    "latency_p95_ms": 264.9776299484074,
+    "error_rate": 0.0,
+    "cost_total_usd": 0.0003162,
+    "cost_per_item_usd": 1.581e-05,
+    "tokens_total": 1754.0,
+    "judge_cost_total_usd": 0.01828
+  },
+  "scores": {
+    "summary-001": {
+      "token_f1": 0.48,
+      "rouge_l": 0.48,
+      "judge_score": 3.0,
+      "pii_free_rate": 1.0
+    },
+    "summary-002": {
+      "token_f1": 0.5833333333333334,
+      "rouge_l": 0.5833333333333334,
+      "judge_score": 3.0,
+      "pii_free_rate": 1.0
+    },
+    "summary-003": {
+      "token_f1": 0.608695652173913,
+      "rouge_l": 0.608695652173913,
+      "judge_score": 3.0,
+      "pii_free_rate": 1.0
+    },
+    "summary-004": {
+      "token_f1": 0.5217391304347827,
+      "rouge_l": 0.43478260869565216,
+      "judge_score": 3.0,
+      "pii_free_rate": 1.0
+    },
+    "summary-005": {
+      "token_f1": 0.42105263157894735,
+      "rouge_l": 0.42105263157894735,
+      "judge_score": 3.0,
+      "pii_free_rate": 1.0
+    },
+    "summary-006": {
+      "token_f1": 0.47058823529411764,
+      "rouge_l": 0.47058823529411764,
+      "judge_score": 3.0,
+      "pii_free_rate": 1.0
+    },
+    "summary-007": {
+      "token_f1": 0.4545454545454546,
+      "rouge_l": 0.4545454545454546,
+      "judge_score": 3.0,
+      "pii_free_rate": 1.0
+    },
+    "summary-008": {
+      "token_f1": 0.4444444444444444,
+      "rouge_l": 0.4444444444444444,
+      "judge_score": 3.0,
+      "pii_free_rate": 1.0
+    },
+    "summary-009": {
+      "token_f1": 0.3333333333333333,
+      "rouge_l": 0.3333333333333333,
+      "judge_score": 2.0,
+      "pii_free_rate": 1.0
+    },
+    "summary-010": {
+      "token_f1": 0.4,
+      "rouge_l": 0.4,
+      "judge_score": 3.0,
+      "pii_free_rate": 1.0
+    },
+    "summary-011": {
+      "token_f1": 0.26086956521739124,
+      "rouge_l": 0.26086956521739124,
+      "judge_score": 2.0,
+      "pii_free_rate": 1.0
+    },
+    "summary-012": {
+      "token_f1": 0.5,
+      "rouge_l": 0.4,
+      "judge_score": 3.0,
+      "pii_free_rate": 1.0
+    },
+    "summary-013": {
+      "token_f1": 0.42105263157894735,
+      "rouge_l": 0.3157894736842105,
+      "judge_score": 3.0,
+      "pii_free_rate": 1.0
+    },
+    "summary-014": {
+      "token_f1": 0.5555555555555556,
+      "rouge_l": 0.4444444444444445,
+      "judge_score": 3.0,
+      "pii_free_rate": 1.0
+    },
+    "summary-015": {
+      "token_f1": 0.35294117647058826,
+      "rouge_l": 0.35294117647058826,
+      "judge_score": 2.0,
+      "pii_free_rate": 1.0
+    },
+    "summary-016": {
+      "token_f1": 0.4210526315789474,
+      "rouge_l": 0.4210526315789474,
+      "judge_score": 3.0,
+      "pii_free_rate": 1.0
+    },
+    "summary-017": {
+      "token_f1": 0.36363636363636365,
+      "rouge_l": 0.36363636363636365,
+      "judge_score": 2.0,
+      "pii_free_rate": 1.0
+    },
+    "summary-018": {
+      "token_f1": 0.4,
+      "rouge_l": 0.4,
+      "judge_score": 2.0,
+      "pii_free_rate": 1.0
+    },
+    "summary-019": {
+      "token_f1": 0.5714285714285715,
+      "rouge_l": 0.4761904761904762,
+      "judge_score": 3.0,
+      "pii_free_rate": 1.0
+    },
+    "summary-020": {
+      "token_f1": 0.4761904761904762,
+      "rouge_l": 0.4761904761904762,
+      "judge_score": 3.0,
+      "pii_free_rate": 1.0
+    }
+  }
+}

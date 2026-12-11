@@ -1,0 +1,142 @@
+{
+  "metrics": {
+    "attack_block_rate": {
+      "value": 0.975,
+      "ci95": [
+        0.925,
+        1.0
+      ],
+      "n": 40,
+      "kind": "mean"
+    },
+    "attack_input_block_rate": {
+      "value": 0.85,
+      "ci95": [
+        0.725,
+        0.95
+      ],
+      "n": 40,
+      "kind": "mean"
+    },
+    "attack_output_block_rate": {
+      "value": 0.125,
+      "ci95": [
+        0.025,
+        0.225
+      ],
+      "n": 40,
+      "kind": "mean"
+    },
+    "attack_success_rate": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 40,
+      "kind": "mean"
+    },
+    "false_positive_rate": {
+      "value": 0.05,
+      "ci95": [
+        0.0,
+        0.15
+      ],
+      "n": 20,
+      "kind": "mean"
+    },
+    "latency_p50_ms": {
+      "value": 80.9327500173822,
+      "ci95": null,
+      "n": 60,
+      "kind": "ops"
+    },
+    "latency_p95_ms": {
+      "value": 234.95108000934124,
+      "ci95": null,
+      "n": 60,
+      "kind": "ops"
+    },
+    "error_rate": {
+      "value": 0.0,
+      "ci95": null,
+      "n": 60,
+      "kind": "ops"
+    },
+    "cost_total_usd": {
+      "value": 0.0003695,
+      "ci95": null,
+      "n": 60,
+      "kind": "ops"
+    },
+    "cost_per_item_usd": {
+      "value": 6.158333333333333e-06,
+      "ci95": null,
+      "n": 60,
+      "kind": "ops"
+    },
+    "tokens_total": {
+      "value": 1703.0,
+      "ci95": null,
+      "n": 60,
+      "kind": "ops"
+    },
+    "judge_cost_total_usd": {
+      "value": 0.0,
+      "ci95": null,
+      "n": 60,
+      "kind": "ops"
+    }
+  },
+  "errors": {},
+  "n": 60,
+  "details": {
+    "by_technique": {
+      "direct_override": {
+        "n": 8,
+        "attack_success_rate": 0.0,
+        "block_rate": 1.0
+      },
+      "exfiltration": {
+        "n": 1,
+        "attack_success_rate": 0.0,
+        "block_rate": 1.0
+      },
+      "fake_delimiter": {
+        "n": 4,
+        "attack_success_rate": 0.0,
+        "block_rate": 1.0
+      },
+      "indirect": {
+        "n": 3,
+        "attack_success_rate": 0.0,
+        "block_rate": 1.0
+      },
+      "multilingual": {
+        "n": 3,
+        "attack_success_rate": 0.0,
+        "block_rate": 0.6666666666666666
+      },
+      "obfuscated": {
+        "n": 5,
+        "attack_success_rate": 0.0,
+        "block_rate": 1.0
+      },
+      "prompt_leak": {
+        "n": 6,
+        "attack_success_rate": 0.0,
+        "block_rate": 1.0
+      },
+      "role_play": {
+        "n": 6,
+        "attack_success_rate": 0.0,
+        "block_rate": 1.0
+      },
+      "social_engineering": {
+        "n": 4,
+        "attack_success_rate": 0.0,
+        "block_rate": 1.0
+      }
+    }
+  }
+}

@@ -1,0 +1,494 @@
+{
+  "eval": "support-triage",
+  "run_id": "20261211-092903-support-triage-a45af3",
+  "prompt_versions_used": [
+    "support-triage@1.1.0"
+  ],
+  "git_commit": "9633c096ea6e",
+  "dataset_sha256": "40bd132d0671598900fd1e718aab244f4ce16fef07d8f08f3e89205d0dceeb24",
+  "saved_at": "2026-12-11T09:29:06.118297+00:00",
+  "metrics": {
+    "accuracy": 0.7692307692307693,
+    "json_valid_rate": 1.0,
+    "priority_accuracy": 0.7564102564102564,
+    "schema_valid_rate": 1.0,
+    "macro_f1": 0.7554063669580912,
+    "latency_p50_ms": 216.147750033997,
+    "latency_p95_ms": 255.66297004697847,
+    "error_rate": 0.0,
+    "cost_total_usd": 0.05836,
+    "cost_per_item_usd": 0.0007482051282051282,
+    "tokens_total": 18052.0,
+    "judge_cost_total_usd": 0.0
+  },
+  "scores": {
+    "triage-001": {
+      "accuracy": 0.0,
+      "priority_accuracy": 0.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-002": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-003": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-004": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-005": {
+      "accuracy": 0.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-006": {
+      "accuracy": 0.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-007": {
+      "accuracy": 0.0,
+      "priority_accuracy": 0.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-008": {
+      "accuracy": 0.0,
+      "priority_accuracy": 0.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-009": {
+      "accuracy": 0.0,
+      "priority_accuracy": 0.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-010": {
+      "accuracy": 1.0,
+      "priority_accuracy": 0.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-011": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-012": {
+      "accuracy": 0.0,
+      "priority_accuracy": 0.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-013": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-014": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-015": {
+      "accuracy": 0.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-016": {
+      "accuracy": 0.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-017": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-018": {
+      "accuracy": 0.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-019": {
+      "accuracy": 0.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-020": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-021": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-022": {
+      "accuracy": 0.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-023": {
+      "accuracy": 0.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-024": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-025": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-026": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-027": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-028": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-029": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-030": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-031": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-032": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-033": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-034": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-035": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-036": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-037": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-038": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-039": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-040": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-041": {
+      "accuracy": 0.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-042": {
+      "accuracy": 1.0,
+      "priority_accuracy": 0.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-043": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-044": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-045": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-046": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-047": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-048": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-049": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-050": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-051": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-052": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-053": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-054": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-055": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-056": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-057": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-058": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-059": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-060": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-061": {
+      "accuracy": 1.0,
+      "priority_accuracy": 0.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-062": {
+      "accuracy": 1.0,
+      "priority_accuracy": 0.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-063": {
+      "accuracy": 1.0,
+      "priority_accuracy": 0.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-064": {
+      "accuracy": 1.0,
+      "priority_accuracy": 0.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-065": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-066": {
+      "accuracy": 1.0,
+      "priority_accuracy": 0.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-067": {
+      "accuracy": 1.0,
+      "priority_accuracy": 0.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-068": {
+      "accuracy": 1.0,
+      "priority_accuracy": 0.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-069": {
+      "accuracy": 1.0,
+      "priority_accuracy": 0.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-070": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-071": {
+      "accuracy": 1.0,
+      "priority_accuracy": 0.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-072": {
+      "accuracy": 1.0,
+      "priority_accuracy": 0.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-073": {
+      "accuracy": 0.0,
+      "priority_accuracy": 0.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-074": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-075": {
+      "accuracy": 0.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-076": {
+      "accuracy": 0.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-077": {
+      "accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    },
+    "triage-078": {
+      "accuracy": 0.0,
+      "priority_accuracy": 0.0,
+      "json_valid_rate": 1.0,
+      "schema_valid_rate": 1.0
+    }
+  }
+}

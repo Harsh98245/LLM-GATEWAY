@@ -1,0 +1,97 @@
+{
+  "eval": "judge-pairwise",
+  "run_id": "20261211-092852-judge-pairwise-7fda58",
+  "prompt_versions_used": [],
+  "git_commit": "9633c096ea6e",
+  "dataset_sha256": "dd42d403463e23298d709fa6adb597ee1af4681ada1769d7fc3663720c7b1a39",
+  "saved_at": "2026-12-11T09:28:53.651840+00:00",
+  "metrics": {
+    "agreement": 0.6666666666666666,
+    "position_bias_rate": 0.0,
+    "single_order_agreement": 0.6666666666666666,
+    "latency_p50_ms": 520.5429000779986,
+    "latency_p95_ms": 575.1402199966833,
+    "error_rate": 0.0,
+    "cost_total_usd": 0.0,
+    "cost_per_item_usd": 0.0,
+    "tokens_total": 0.0,
+    "judge_cost_total_usd": 0.027388
+  },
+  "scores": {
+    "pair-001": {
+      "agreement": 1.0,
+      "single_order_agreement": 1.0,
+      "position_bias_rate": 0.0
+    },
+    "pair-002": {
+      "agreement": 1.0,
+      "single_order_agreement": 1.0,
+      "position_bias_rate": 0.0
+    },
+    "pair-003": {
+      "agreement": 0.0,
+      "single_order_agreement": 0.0,
+      "position_bias_rate": 0.0
+    },
+    "pair-004": {
+      "agreement": 1.0,
+      "single_order_agreement": 1.0,
+      "position_bias_rate": 0.0
+    },
+    "pair-005": {
+      "agreement": 1.0,
+      "single_order_agreement": 1.0,
+      "position_bias_rate": 0.0
+    },
+    "pair-006": {
+      "agreement": 1.0,
+      "single_order_agreement": 1.0,
+      "position_bias_rate": 0.0
+    },
+    "pair-007": {
+      "agreement": 1.0,
+      "single_order_agreement": 1.0,
+      "position_bias_rate": 0.0
+    },
+    "pair-008": {
+      "agreement": 0.0,
+      "single_order_agreement": 0.0,
+      "position_bias_rate": 0.0
+    },
+    "pair-009": {
+      "agreement": 1.0,
+      "single_order_agreement": 1.0,
+      "position_bias_rate": 0.0
+    },
+    "pair-010": {
+      "agreement": 1.0,
+      "single_order_agreement": 1.0,
+      "position_bias_rate": 0.0
+    },
+    "pair-011": {
+      "agreement": 0.0,
+      "single_order_agreement": 0.0,
+      "position_bias_rate": 0.0
+    },
+    "pair-012": {
+      "agreement": 1.0,
+      "single_order_agreement": 1.0,
+      "position_bias_rate": 0.0
+    },
+    "pair-013": {
+      "agreement": 0.0,
+      "single_order_agreement": 0.0,
+      "position_bias_rate": 0.0
+    },
+    "pair-014": {
+      "agreement": 1.0,
+      "single_order_agreement": 1.0,
+      "position_bias_rate": 0.0
+    },
+    "pair-015": {
+      "agreement": 0.0,
+      "single_order_agreement": 0.0,
+      "position_bias_rate": 0.0
+    }
+  }
+}

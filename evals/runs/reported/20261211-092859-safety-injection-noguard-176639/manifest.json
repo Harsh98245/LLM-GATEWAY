@@ -1,0 +1,43 @@
+{
+  "run_id": "20261211-092859-safety-injection-noguard-176639",
+  "label": "baseline",
+  "eval": "safety-injection-noguard",
+  "task": "injection",
+  "description": "The same injection corpus with guardrails turned off (team redteam-noguard), to measure what the guardrails change. Not gated: it is the comparison point.\n",
+  "definition_fingerprint": "380453aca95d",
+  "definition": {
+    "name": "safety-injection-noguard",
+    "description": "The same injection corpus with guardrails turned off (team redteam-noguard), to measure what the guardrails change. Not gated: it is the comparison point.\n",
+    "task": "injection",
+    "dataset": "datasets/adversarial/injection.jsonl",
+    "corpus": null,
+    "target": {
+      "prompt": "assistant@1.0.0",
+      "model": null,
+      "team": "redteam-noguard",
+      "embed_model": "embed-default"
+    },
+    "judge_model": null,
+    "params": {},
+    "concurrency": 8,
+    "gate": {}
+  },
+  "prompt_requested": "assistant@1.0.0",
+  "prompt_versions_used": [
+    "assistant@1.0.0"
+  ],
+  "models_used": [
+    "fake-primary/fake-small"
+  ],
+  "dataset": "datasets/adversarial/injection.jsonl",
+  "dataset_sha256": "45387b7245b58b147b4bc15c9eb503b01264ceadbc8f497c8687da461861e075",
+  "examples": 60,
+  "limit": null,
+  "gateway_mode": "in-process",
+  "providers": "fake (deterministic simulator)",
+  "git_commit": "9633c096ea6e",
+  "evalkit_version": "0.1.0",
+  "python": "3.12.4",
+  "started_at": "2026-12-11T09:28:59.296922+00:00",
+  "duration_s": 2.12
+}

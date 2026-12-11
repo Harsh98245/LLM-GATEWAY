@@ -1,0 +1,100 @@
+{
+  "run_id": "20261211-092908-support-triage-7f50db",
+  "label": "degraded-draft",
+  "eval": "support-triage",
+  "task": "triage",
+  "description": "Classify synthetic support tickets into six categories and a priority, replying in JSON. Includes deliberately ambiguous tickets that mention two categories.\n",
+  "definition_fingerprint": "adf5dafbab19",
+  "definition": {
+    "name": "support-triage",
+    "description": "Classify synthetic support tickets into six categories and a priority, replying in JSON. Includes deliberately ambiguous tickets that mention two categories.\n",
+    "task": "triage",
+    "dataset": "datasets/golden/support_triage.jsonl",
+    "corpus": null,
+    "target": {
+      "prompt": "support-triage@1.1.0",
+      "model": null,
+      "team": "support-app",
+      "embed_model": "embed-default"
+    },
+    "judge_model": null,
+    "params": {},
+    "concurrency": 8,
+    "gate": {
+      "accuracy": {
+        "min": 0.7,
+        "max": null,
+        "max_drop": 0.03,
+        "max_increase": null,
+        "max_increase_pct": null,
+        "severity": "fail"
+      },
+      "macro_f1": {
+        "min": 0.7,
+        "max": null,
+        "max_drop": 0.05,
+        "max_increase": null,
+        "max_increase_pct": null,
+        "severity": "fail"
+      },
+      "json_valid_rate": {
+        "min": 0.98,
+        "max": null,
+        "max_drop": null,
+        "max_increase": null,
+        "max_increase_pct": null,
+        "severity": "fail"
+      },
+      "schema_valid_rate": {
+        "min": 0.98,
+        "max": null,
+        "max_drop": null,
+        "max_increase": null,
+        "max_increase_pct": null,
+        "severity": "fail"
+      },
+      "error_rate": {
+        "min": null,
+        "max": 0.02,
+        "max_drop": null,
+        "max_increase": null,
+        "max_increase_pct": null,
+        "severity": "fail"
+      },
+      "latency_p95_ms": {
+        "min": null,
+        "max": null,
+        "max_drop": null,
+        "max_increase": null,
+        "max_increase_pct": 25.0,
+        "severity": "warn"
+      },
+      "cost_per_item_usd": {
+        "min": null,
+        "max": null,
+        "max_drop": null,
+        "max_increase": null,
+        "max_increase_pct": 20.0,
+        "severity": "warn"
+      }
+    }
+  },
+  "prompt_requested": "support-triage@1.2.0",
+  "prompt_versions_used": [
+    "support-triage@1.2.0"
+  ],
+  "models_used": [
+    "fake-primary/fake-large"
+  ],
+  "dataset": "datasets/golden/support_triage.jsonl",
+  "dataset_sha256": "40bd132d0671598900fd1e718aab244f4ce16fef07d8f08f3e89205d0dceeb24",
+  "examples": 78,
+  "limit": null,
+  "gateway_mode": "in-process",
+  "providers": "fake (deterministic simulator)",
+  "git_commit": "9633c096ea6e",
+  "evalkit_version": "0.1.0",
+  "python": "3.12.4",
+  "started_at": "2026-12-11T09:29:08.970029+00:00",
+  "duration_s": 2.84
+}

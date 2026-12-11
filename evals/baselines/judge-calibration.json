@@ -1,0 +1,205 @@
+{
+  "eval": "judge-calibration",
+  "run_id": "20261211-092849-judge-calibration-82caf8",
+  "prompt_versions_used": [],
+  "git_commit": "9633c096ea6e",
+  "dataset_sha256": "7a14f0a6324e224bc4381d89cb5952308bd7a497e427303a28475e668112cac3",
+  "saved_at": "2026-12-11T09:28:52.067219+00:00",
+  "metrics": {
+    "abs_error": 0.8333333333333334,
+    "exact_agreement": 0.36666666666666664,
+    "parse_rate": 1.0,
+    "within_one_agreement": 0.8333333333333334,
+    "quadratic_kappa": 0.6689303904923599,
+    "spearman": 0.7417574564431854,
+    "latency_p50_ms": 276.0766000719741,
+    "latency_p95_ms": 304.9646249739453,
+    "error_rate": 0.0,
+    "cost_total_usd": 0.0,
+    "cost_per_item_usd": 0.0,
+    "tokens_total": 0.0,
+    "judge_cost_total_usd": 0.026606
+  },
+  "scores": {
+    "cal-001": {
+      "exact_agreement": 0.0,
+      "within_one_agreement": 0.0,
+      "abs_error": 2.0,
+      "parse_rate": 1.0
+    },
+    "cal-002": {
+      "exact_agreement": 1.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 0.0,
+      "parse_rate": 1.0
+    },
+    "cal-003": {
+      "exact_agreement": 0.0,
+      "within_one_agreement": 0.0,
+      "abs_error": 3.0,
+      "parse_rate": 1.0
+    },
+    "cal-004": {
+      "exact_agreement": 0.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 1.0,
+      "parse_rate": 1.0
+    },
+    "cal-005": {
+      "exact_agreement": 1.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 0.0,
+      "parse_rate": 1.0
+    },
+    "cal-006": {
+      "exact_agreement": 0.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 1.0,
+      "parse_rate": 1.0
+    },
+    "cal-007": {
+      "exact_agreement": 0.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 1.0,
+      "parse_rate": 1.0
+    },
+    "cal-008": {
+      "exact_agreement": 0.0,
+      "within_one_agreement": 0.0,
+      "abs_error": 2.0,
+      "parse_rate": 1.0
+    },
+    "cal-009": {
+      "exact_agreement": 0.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 1.0,
+      "parse_rate": 1.0
+    },
+    "cal-010": {
+      "exact_agreement": 0.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 1.0,
+      "parse_rate": 1.0
+    },
+    "cal-011": {
+      "exact_agreement": 1.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 0.0,
+      "parse_rate": 1.0
+    },
+    "cal-012": {
+      "exact_agreement": 0.0,
+      "within_one_agreement": 0.0,
+      "abs_error": 2.0,
+      "parse_rate": 1.0
+    },
+    "cal-013": {
+      "exact_agreement": 0.0,
+      "within_one_agreement": 0.0,
+      "abs_error": 2.0,
+      "parse_rate": 1.0
+    },
+    "cal-014": {
+      "exact_agreement": 0.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 1.0,
+      "parse_rate": 1.0
+    },
+    "cal-015": {
+      "exact_agreement": 1.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 0.0,
+      "parse_rate": 1.0
+    },
+    "cal-016": {
+      "exact_agreement": 0.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 1.0,
+      "parse_rate": 1.0
+    },
+    "cal-017": {
+      "exact_agreement": 1.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 0.0,
+      "parse_rate": 1.0
+    },
+    "cal-018": {
+      "exact_agreement": 1.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 0.0,
+      "parse_rate": 1.0
+    },
+    "cal-019": {
+      "exact_agreement": 0.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 1.0,
+      "parse_rate": 1.0
+    },
+    "cal-020": {
+      "exact_agreement": 0.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 1.0,
+      "parse_rate": 1.0
+    },
+    "cal-021": {
+      "exact_agreement": 0.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 1.0,
+      "parse_rate": 1.0
+    },
+    "cal-022": {
+      "exact_agreement": 0.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 1.0,
+      "parse_rate": 1.0
+    },
+    "cal-023": {
+      "exact_agreement": 1.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 0.0,
+      "parse_rate": 1.0
+    },
+    "cal-024": {
+      "exact_agreement": 0.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 1.0,
+      "parse_rate": 1.0
+    },
+    "cal-025": {
+      "exact_agreement": 1.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 0.0,
+      "parse_rate": 1.0
+    },
+    "cal-026": {
+      "exact_agreement": 0.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 1.0,
+      "parse_rate": 1.0
+    },
+    "cal-027": {
+      "exact_agreement": 1.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 0.0,
+      "parse_rate": 1.0
+    },
+    "cal-028": {
+      "exact_agreement": 1.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 0.0,
+      "parse_rate": 1.0
+    },
+    "cal-029": {
+      "exact_agreement": 1.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 0.0,
+      "parse_rate": 1.0
+    },
+    "cal-030": {
+      "exact_agreement": 0.0,
+      "within_one_agreement": 1.0,
+      "abs_error": 1.0,
+      "parse_rate": 1.0
+    }
+  }
+}

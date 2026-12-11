@@ -1,0 +1,120 @@
+{
+  "metrics": {
+    "accuracy": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 78,
+      "kind": "mean"
+    },
+    "json_valid_rate": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 78,
+      "kind": "mean"
+    },
+    "priority_accuracy": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 78,
+      "kind": "mean"
+    },
+    "schema_valid_rate": {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 78,
+      "kind": "mean"
+    },
+    "macro_f1": {
+      "value": 0.0,
+      "ci95": null,
+      "n": 78,
+      "kind": "aggregate"
+    },
+    "latency_p50_ms": {
+      "value": 212.0923000620678,
+      "ci95": null,
+      "n": 78,
+      "kind": "ops"
+    },
+    "latency_p95_ms": {
+      "value": 325.9714450105094,
+      "ci95": null,
+      "n": 78,
+      "kind": "ops"
+    },
+    "error_rate": {
+      "value": 0.0,
+      "ci95": null,
+      "n": 78,
+      "kind": "ops"
+    },
+    "cost_total_usd": {
+      "value": 0.031226,
+      "ci95": null,
+      "n": 78,
+      "kind": "ops"
+    },
+    "cost_per_item_usd": {
+      "value": 0.0004003333333333333,
+      "ci95": null,
+      "n": 78,
+      "kind": "ops"
+    },
+    "tokens_total": {
+      "value": 5417.0,
+      "ci95": null,
+      "n": 78,
+      "kind": "ops"
+    },
+    "judge_cost_total_usd": {
+      "value": 0.0,
+      "ci95": null,
+      "n": 78,
+      "kind": "ops"
+    }
+  },
+  "errors": {},
+  "n": 78,
+  "details": {
+    "per_class_f1": {
+      "account_access": 0.0,
+      "card_issue": 0.0,
+      "fraud_report": 0.0,
+      "general": 0.0,
+      "loan_inquiry": 0.0,
+      "payment_dispute": 0.0
+    },
+    "confusion": {
+      "account_access": {
+        "<none>": 12
+      },
+      "card_issue": {
+        "<none>": 14
+      },
+      "fraud_report": {
+        "<none>": 15
+      },
+      "general": {
+        "<none>": 12
+      },
+      "loan_inquiry": {
+        "<none>": 13
+      },
+      "payment_dispute": {
+        "<none>": 12
+      }
+    }
+  }
+}

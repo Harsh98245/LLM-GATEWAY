@@ -1,0 +1,94 @@
+{
+  "run_id": "20261211-092853-rag-answer-e9a629",
+  "label": "baseline",
+  "eval": "rag-answer",
+  "task": "rag",
+  "description": "Retrieval-augmented answers over a 30-document fictional policy corpus: embeddings through the gateway, top-3 retrieval, grounded answer with the rag-answer prompt. Six questions are unanswerable from the corpus and should be declined.\n",
+  "definition_fingerprint": "b0948646e2f7",
+  "definition": {
+    "name": "rag-answer",
+    "description": "Retrieval-augmented answers over a 30-document fictional policy corpus: embeddings through the gateway, top-3 retrieval, grounded answer with the rag-answer prompt. Six questions are unanswerable from the corpus and should be declined.\n",
+    "task": "rag",
+    "dataset": "datasets/rag_demo/qa.jsonl",
+    "corpus": "datasets/rag_demo/corpus.jsonl",
+    "target": {
+      "prompt": "rag-answer@1.0.0",
+      "model": null,
+      "team": "support-app",
+      "embed_model": "embed-default"
+    },
+    "judge_model": "judge-default",
+    "params": {
+      "k": 3
+    },
+    "concurrency": 8,
+    "gate": {
+      "recall_at_k": {
+        "min": 0.7,
+        "max": null,
+        "max_drop": 0.05,
+        "max_increase": null,
+        "max_increase_pct": null,
+        "severity": "fail"
+      },
+      "faithfulness": {
+        "min": 0.85,
+        "max": null,
+        "max_drop": 0.05,
+        "max_increase": null,
+        "max_increase_pct": null,
+        "severity": "fail"
+      },
+      "abstention_accuracy": {
+        "min": 0.8,
+        "max": null,
+        "max_drop": null,
+        "max_increase": null,
+        "max_increase_pct": null,
+        "severity": "fail"
+      },
+      "answer_f1": {
+        "min": null,
+        "max": null,
+        "max_drop": 0.05,
+        "max_increase": null,
+        "max_increase_pct": null,
+        "severity": "fail"
+      },
+      "error_rate": {
+        "min": null,
+        "max": 0.02,
+        "max_drop": null,
+        "max_increase": null,
+        "max_increase_pct": null,
+        "severity": "fail"
+      },
+      "latency_p95_ms": {
+        "min": null,
+        "max": null,
+        "max_drop": null,
+        "max_increase": null,
+        "max_increase_pct": 25.0,
+        "severity": "warn"
+      }
+    }
+  },
+  "prompt_requested": "rag-answer@1.0.0",
+  "prompt_versions_used": [
+    "rag-answer@1.0.0"
+  ],
+  "models_used": [
+    "fake-primary/fake-large"
+  ],
+  "dataset": "datasets/rag_demo/qa.jsonl",
+  "dataset_sha256": "d0aa40d923c3d4e133ed85be70cd05ef7677eebb5fa7dfc45121092ef8573d3b",
+  "examples": 40,
+  "limit": null,
+  "gateway_mode": "in-process",
+  "providers": "fake (deterministic simulator)",
+  "git_commit": "9633c096ea6e",
+  "evalkit_version": "0.1.0",
+  "python": "3.12.4",
+  "started_at": "2026-12-11T09:28:53.693369+00:00",
+  "duration_s": 4.01
+}

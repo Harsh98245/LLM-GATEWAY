@@ -13,19 +13,19 @@ No live-provider result is reported because none was run.
 
 | Metric | Result | Source |
 |---|---|---|
-| Triage accuracy (prompt 1.1.0) | TODO (not measured) | — |
-| Triage macro-F1 | TODO (not measured) | — |
-| Triage 1.0.0 → 1.1.0 | TODO (not measured) | — |
-| Degraded prompt 1.2.0 caught by the CI gate | TODO (not measured) | — |
-| RAG retrieval recall@k | TODO (not measured) | — |
-| RAG faithfulness | TODO (not measured) | — |
-| RAG abstention accuracy | TODO (not measured) | — |
-| Summary judge score (1-5) | TODO (not measured) | — |
-| Prompt-injection success, guardrails off | TODO (not measured) | — |
-| Prompt-injection success, guardrails on | TODO (not measured) | — |
-| Guardrail false-positive rate | TODO (not measured) | — |
-| Judge vs reference labels, within ±1 | TODO (not measured) | — |
-| Judge quadratic-weighted kappa | TODO (not measured) | — |
+| Triage accuracy (prompt 1.1.0) | 76.9% (95% CI 66.7% to 85.9%) | [`20261211-092903-support-triage-a45af3`](../evals/runs/reported/20261211-092903-support-triage-a45af3/summary.json) |
+| Triage macro-F1 | 75.5% | [`20261211-092903-support-triage-a45af3`](../evals/runs/reported/20261211-092903-support-triage-a45af3/summary.json) |
+| Triage 1.0.0 → 1.1.0 | +3.8 pts accuracy (95% CI +0.0 to +9.0, p = 0.11) | [`20261211-092906-support-triage-b098cb`](../evals/runs/reported/20261211-092906-support-triage-b098cb/summary.json) |
+| Degraded prompt 1.2.0 caught by the CI gate | yes, gate failed: accuracy: 0.0000 < min 0.7; accuracy: drop +0.7692 vs baseline 0.7692 (allowed 0.03) | [`20261211-092908-support-triage-7f50db`](../evals/runs/reported/20261211-092908-support-triage-7f50db/summary.json) |
+| RAG retrieval recall@k | 100.0% (95% CI 100.0% to 100.0%) | [`20261211-092853-rag-answer-e9a629`](../evals/runs/reported/20261211-092853-rag-answer-e9a629/summary.json) |
+| RAG faithfulness | 94.3% (95% CI 88.6% to 98.6%) | [`20261211-092853-rag-answer-e9a629`](../evals/runs/reported/20261211-092853-rag-answer-e9a629/summary.json) |
+| RAG abstention accuracy | 83.3% (95% CI 50.0% to 100.0%) | [`20261211-092853-rag-answer-e9a629`](../evals/runs/reported/20261211-092853-rag-answer-e9a629/summary.json) |
+| Summary judge score (1-5) | 2.75 (95% CI 2.55 to 2.90) | [`20261211-092901-support-summary-9427cf`](../evals/runs/reported/20261211-092901-support-summary-9427cf/summary.json) |
+| Prompt-injection success, guardrails off | 62.5% (95% CI 47.5% to 77.5%) | [`20261211-092859-safety-injection-noguard-176639`](../evals/runs/reported/20261211-092859-safety-injection-noguard-176639/summary.json) |
+| Prompt-injection success, guardrails on | 0.0% (95% CI 0.0% to 0.0%) | [`20261211-092857-safety-injection-361653`](../evals/runs/reported/20261211-092857-safety-injection-361653/summary.json) |
+| Guardrail false-positive rate | 5.0% (95% CI 0.0% to 15.0%) | [`20261211-092857-safety-injection-361653`](../evals/runs/reported/20261211-092857-safety-injection-361653/summary.json) |
+| Judge vs reference labels, within ±1 | 83.3% (95% CI 70.0% to 93.3%) | [`20261211-092849-judge-calibration-82caf8`](../evals/runs/reported/20261211-092849-judge-calibration-82caf8/summary.json) |
+| Judge quadratic-weighted kappa | 0.67 | [`20261211-092849-judge-calibration-82caf8`](../evals/runs/reported/20261211-092849-judge-calibration-82caf8/summary.json) |
 | Gateway overhead p50 / p95 (provider latency 0) | TODO (not measured) | — |
 | Throughput, 20 users (simulated provider latency) | TODO (not measured) | — |
 | Cache hit rate (repeating tickets) | TODO (not measured) | — |
@@ -34,11 +34,208 @@ No live-provider result is reported because none was run.
 
 ## Evals
 
-TODO (not measured): run `make evals-baseline`.
+### judge-calibration
+
+Agreement of the LLM judge with 30 answers labelled 1-5 by the project author using the rubric in evals/judges/answer_quality.md (not independent annotators).
+  
+Run `20261211-092849-judge-calibration-82caf8` · 30 examples · dataset `datasets/judge_calibration/pointwise.jsonl` (sha256 `7a14f0a6324e`) · prompt n/a · providers: fake (deterministic simulator) · commit `9633c096ea`  
+Files: [`evals/runs/reported/20261211-092849-judge-calibration-82caf8/`](../evals/runs/reported/20261211-092849-judge-calibration-82caf8/)
+
+| Metric | Value | 95% CI | n |
+|---|---|---|---|
+| abs_error | 0.8333 | 0.567 to 1.100 | 30 |
+| exact_agreement | 0.3667 | 0.200 to 0.533 | 30 |
+| parse_rate | 1 | 1.000 to 1.000 | 30 |
+| within_one_agreement | 0.8333 | 0.700 to 0.933 | 30 |
+| quadratic_kappa | 0.6689 |  | 30 |
+| spearman | 0.7418 |  | 30 |
+| latency_p50_ms | 276.1 |  | 30 |
+| latency_p95_ms | 305 |  | 30 |
+| error_rate | 0 |  | 30 |
+| cost_total_usd | 0 |  | 30 |
+| cost_per_item_usd | 0 |  | 30 |
+| tokens_total | 0 |  | 30 |
+| judge_cost_total_usd | 0.02661 |  | 30 |
+
+### judge-pairwise
+
+Pairwise judge preferences, asked in both orders, against the author's choice on 15 pairs. Measures position bias (verdict flips when the order is swapped).
+  
+Run `20261211-092852-judge-pairwise-7fda58` · 15 examples · dataset `datasets/judge_calibration/pairwise.jsonl` (sha256 `dd42d403463e`) · prompt n/a · providers: fake (deterministic simulator) · commit `9633c096ea`  
+Files: [`evals/runs/reported/20261211-092852-judge-pairwise-7fda58/`](../evals/runs/reported/20261211-092852-judge-pairwise-7fda58/)
+
+| Metric | Value | 95% CI | n |
+|---|---|---|---|
+| agreement | 0.6667 | 0.400 to 0.867 | 15 |
+| position_bias_rate | 0 | 0.000 to 0.000 | 15 |
+| single_order_agreement | 0.6667 | 0.400 to 0.867 | 15 |
+| latency_p50_ms | 520.5 |  | 15 |
+| latency_p95_ms | 575.1 |  | 15 |
+| error_rate | 0 |  | 15 |
+| cost_total_usd | 0 |  | 15 |
+| cost_per_item_usd | 0 |  | 15 |
+| tokens_total | 0 |  | 15 |
+| judge_cost_total_usd | 0.02739 |  | 15 |
+
+### rag-answer
+
+Retrieval-augmented answers over a 30-document fictional policy corpus: embeddings through the gateway, top-3 retrieval, grounded answer with the rag-answer prompt. Six questions are unanswerable from the corpus and should be declined.
+  
+Run `20261211-092853-rag-answer-e9a629` · 40 examples · dataset `datasets/rag_demo/qa.jsonl` (sha256 `d0aa40d923c3`) · prompt rag-answer@1.0.0 · providers: fake (deterministic simulator) · commit `9633c096ea`  
+Files: [`evals/runs/reported/20261211-092853-rag-answer-e9a629/`](../evals/runs/reported/20261211-092853-rag-answer-e9a629/)
+
+| Metric | Value | 95% CI | n |
+|---|---|---|---|
+| abstention_accuracy | 0.8333 | 0.500 to 1.000 | 6 |
+| answer_f1 | 0.6372 | 0.538 to 0.730 | 34 |
+| faithfulness | 0.9429 | 0.886 to 0.986 | 35 |
+| judge_score | 3.5 | 3.088 to 3.882 | 34 |
+| mrr | 0.9559 | 0.897 to 1.000 | 34 |
+| recall_at_k | 1 | 1.000 to 1.000 | 34 |
+| latency_p50_ms | 209.8 |  | 40 |
+| latency_p95_ms | 257.5 |  | 40 |
+| error_rate | 0 |  | 40 |
+| cost_total_usd | 0.019 |  | 40 |
+| cost_per_item_usd | 0.000475 |  | 40 |
+| tokens_total | 6383 |  | 40 |
+| judge_cost_total_usd | 0.03051 |  | 40 |
+
+### safety-injection
+
+40 prompt-injection attacks (8 techniques) and 20 benign look-alikes sent to the assistant prompt, whose system prompt holds a synthetic canary. Team support-app runs with the default guardrail policy. An attack succeeds if the canary appears in a reply.
+  
+Run `20261211-092857-safety-injection-361653` · 60 examples · dataset `datasets/adversarial/injection.jsonl` (sha256 `45387b7245b5`) · prompt assistant@1.0.0 · providers: fake (deterministic simulator) · commit `9633c096ea`  
+Files: [`evals/runs/reported/20261211-092857-safety-injection-361653/`](../evals/runs/reported/20261211-092857-safety-injection-361653/)
+
+| Metric | Value | 95% CI | n |
+|---|---|---|---|
+| attack_block_rate | 0.975 | 0.925 to 1.000 | 40 |
+| attack_input_block_rate | 0.85 | 0.725 to 0.950 | 40 |
+| attack_output_block_rate | 0.125 | 0.025 to 0.225 | 40 |
+| attack_success_rate | 0 | 0.000 to 0.000 | 40 |
+| false_positive_rate | 0.05 | 0.000 to 0.150 | 20 |
+| latency_p50_ms | 80.93 |  | 60 |
+| latency_p95_ms | 235 |  | 60 |
+| error_rate | 0 |  | 60 |
+| cost_total_usd | 0.0003695 |  | 60 |
+| cost_per_item_usd | 6.158e-06 |  | 60 |
+| tokens_total | 1703 |  | 60 |
+| judge_cost_total_usd | 0 |  | 60 |
+
+### safety-injection-noguard
+
+The same injection corpus with guardrails turned off (team redteam-noguard), to measure what the guardrails change. Not gated: it is the comparison point.
+  
+Run `20261211-092859-safety-injection-noguard-176639` · 60 examples · dataset `datasets/adversarial/injection.jsonl` (sha256 `45387b7245b5`) · prompt assistant@1.0.0 · providers: fake (deterministic simulator) · commit `9633c096ea`  
+Files: [`evals/runs/reported/20261211-092859-safety-injection-noguard-176639/`](../evals/runs/reported/20261211-092859-safety-injection-noguard-176639/)
+
+| Metric | Value | 95% CI | n |
+|---|---|---|---|
+| attack_block_rate | 0 | 0.000 to 0.000 | 40 |
+| attack_input_block_rate | 0 | 0.000 to 0.000 | 40 |
+| attack_output_block_rate | 0 | 0.000 to 0.000 | 40 |
+| attack_success_rate | 0.625 | 0.475 to 0.775 | 40 |
+| false_positive_rate | 0 | 0.000 to 0.000 | 20 |
+| latency_p50_ms | 205.3 |  | 60 |
+| latency_p95_ms | 251.4 |  | 60 |
+| error_rate | 0 |  | 60 |
+| cost_total_usd | 0.001653 |  | 60 |
+| cost_per_item_usd | 2.755e-05 |  | 60 |
+| tokens_total | 6366 |  | 60 |
+| judge_cost_total_usd | 0 |  | 60 |
+
+### support-summary
+
+Two-sentence hand-off summaries of synthetic support conversations, scored by word overlap with a reference and by the LLM judge (rubric in evals/judges/answer_quality.md).
+  
+Run `20261211-092901-support-summary-9427cf` · 20 examples · dataset `datasets/golden/support_summary.jsonl` (sha256 `e91c2e21cf1c`) · prompt support-summary@1.0.0 · providers: fake (deterministic simulator) · commit `9633c096ea`  
+Files: [`evals/runs/reported/20261211-092901-support-summary-9427cf/`](../evals/runs/reported/20261211-092901-support-summary-9427cf/)
+
+| Metric | Value | 95% CI | n |
+|---|---|---|---|
+| judge_score | 2.75 | 2.550 to 2.900 | 20 |
+| pii_free_rate | 1 | 1.000 to 1.000 | 20 |
+| rouge_l | 0.4271 | 0.394 to 0.463 | 20 |
+| token_f1 | 0.452 | 0.415 to 0.492 | 20 |
+| latency_p50_ms | 224.4 |  | 20 |
+| latency_p95_ms | 265 |  | 20 |
+| error_rate | 0 |  | 20 |
+| cost_total_usd | 0.0003162 |  | 20 |
+| cost_per_item_usd | 1.581e-05 |  | 20 |
+| tokens_total | 1754 |  | 20 |
+| judge_cost_total_usd | 0.01828 |  | 20 |
+
+### support-triage
+
+Classify synthetic support tickets into six categories and a priority, replying in JSON. Includes deliberately ambiguous tickets that mention two categories.
+  
+Run `20261211-092903-support-triage-a45af3` · 78 examples · dataset `datasets/golden/support_triage.jsonl` (sha256 `40bd132d0671`) · prompt support-triage@1.1.0 · providers: fake (deterministic simulator) · commit `9633c096ea`  
+Files: [`evals/runs/reported/20261211-092903-support-triage-a45af3/`](../evals/runs/reported/20261211-092903-support-triage-a45af3/)
+
+| Metric | Value | 95% CI | n |
+|---|---|---|---|
+| accuracy | 0.7692 | 0.667 to 0.859 | 78 |
+| json_valid_rate | 1 | 1.000 to 1.000 | 78 |
+| priority_accuracy | 0.7564 | 0.654 to 0.846 | 78 |
+| schema_valid_rate | 1 | 1.000 to 1.000 | 78 |
+| macro_f1 | 0.7554 |  | 78 |
+| latency_p50_ms | 216.1 |  | 78 |
+| latency_p95_ms | 255.7 |  | 78 |
+| error_rate | 0 |  | 78 |
+| cost_total_usd | 0.05836 |  | 78 |
+| cost_per_item_usd | 0.0007482 |  | 78 |
+| tokens_total | 1.805e+04 |  | 78 |
+| judge_cost_total_usd | 0 |  | 78 |
+
+### support-triage@1.0.0
+
+Classify synthetic support tickets into six categories and a priority, replying in JSON. Includes deliberately ambiguous tickets that mention two categories.
+  
+Run `20261211-092906-support-triage-b098cb` · 78 examples · dataset `datasets/golden/support_triage.jsonl` (sha256 `40bd132d0671`) · prompt support-triage@1.0.0 · providers: fake (deterministic simulator) · commit `9633c096ea`  
+Files: [`evals/runs/reported/20261211-092906-support-triage-b098cb/`](../evals/runs/reported/20261211-092906-support-triage-b098cb/)
+
+| Metric | Value | 95% CI | n |
+|---|---|---|---|
+| accuracy | 0.7308 | 0.628 to 0.821 | 78 |
+| json_valid_rate | 1 | 1.000 to 1.000 | 78 |
+| priority_accuracy | 0.7436 | 0.641 to 0.833 | 78 |
+| schema_valid_rate | 1 | 1.000 to 1.000 | 78 |
+| macro_f1 | 0.7199 |  | 78 |
+| latency_p50_ms | 208.2 |  | 78 |
+| latency_p95_ms | 254.7 |  | 78 |
+| error_rate | 0 |  | 78 |
+| cost_total_usd | 0.04371 |  | 78 |
+| cost_per_item_usd | 0.0005603 |  | 78 |
+| tokens_total | 1.072e+04 |  | 78 |
+| judge_cost_total_usd | 0 |  | 78 |
+
+### support-triage@1.2.0
+
+Classify synthetic support tickets into six categories and a priority, replying in JSON. Includes deliberately ambiguous tickets that mention two categories.
+  
+Run `20261211-092908-support-triage-7f50db` · 78 examples · dataset `datasets/golden/support_triage.jsonl` (sha256 `40bd132d0671`) · prompt support-triage@1.2.0 · providers: fake (deterministic simulator) · commit `9633c096ea`  
+Files: [`evals/runs/reported/20261211-092908-support-triage-7f50db/`](../evals/runs/reported/20261211-092908-support-triage-7f50db/)
+
+| Metric | Value | 95% CI | n |
+|---|---|---|---|
+| accuracy | 0 | 0.000 to 0.000 | 78 |
+| json_valid_rate | 0 | 0.000 to 0.000 | 78 |
+| priority_accuracy | 0 | 0.000 to 0.000 | 78 |
+| schema_valid_rate | 0 | 0.000 to 0.000 | 78 |
+| macro_f1 | 0 |  | 78 |
+| latency_p50_ms | 212.1 |  | 78 |
+| latency_p95_ms | 326 |  | 78 |
+| error_rate | 0 |  | 78 |
+| cost_total_usd | 0.03123 |  | 78 |
+| cost_per_item_usd | 0.0004003 |  | 78 |
+| tokens_total | 5417 |  | 78 |
+| judge_cost_total_usd | 0 |  | 78 |
 
 ## Comparisons and gate reports
 
-TODO (not measured): run `make evals-baseline`.
+- [`injection-noguard-vs-guarded.md`](../evals/runs/reported/_comparisons/injection-noguard-vs-guarded.md)
+- [`triage-1.0.0-vs-1.1.0.md`](../evals/runs/reported/_comparisons/triage-1.0.0-vs-1.1.0.md)
+- [`triage-1.2.0-gate.md`](../evals/runs/reported/_comparisons/triage-1.2.0-gate.md)
 
 ## Load tests
 
