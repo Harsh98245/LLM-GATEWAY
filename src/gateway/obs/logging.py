@@ -49,6 +49,7 @@ class JsonFormatter(logging.Formatter):
     """One JSON object per line with correlation ids; every string value is scrubbed."""
 
     def format(self, record: logging.LogRecord) -> str:
+        """Render ``record`` as scrubbed JSON with request, team and trace ids."""
         entry: dict[str, Any] = {
             "ts": time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(record.created))
             + f".{int(record.msecs):03d}Z",
@@ -71,6 +72,7 @@ class TextFormatter(logging.Formatter):
     """Readable single-line format for local development (also scrubbed)."""
 
     def format(self, record: logging.LogRecord) -> str:
+        """Render ``record`` as one scrubbed, human-readable line."""
         base = (
             f"{time.strftime('%H:%M:%S', time.localtime(record.created))} "
             f"{record.levelname:<7} {record.name} [{request_id_var.get()}] {record.getMessage()}"

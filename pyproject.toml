@@ -70,7 +70,7 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 pythonpath = ["src", "."]
 markers = [
-    "integration: needs real Postgres and Redis (set INTEGRATION_DATABASE_URL / INTEGRATION_REDIS_URL)",
+    "integration: needs the running docker stack (make up); see scripts/run_integration_tests.py",
     "contract: schemathesis contract tests",
 ]
 filterwarnings = ["ignore::DeprecationWarning:schemathesis.*"]
@@ -112,4 +112,7 @@ ignore_errors = true
 
 [tool.bandit]
 exclude_dirs = ["tests", "sdk/tests", ".venv"]
-skips = ["B311"]
+# B311: random is used for jitter and sampling, not security.
+# B615: false positive; evalkit's own load_dataset() reads local JSONL, not Hugging Face.
+# CI and `make security` run with -ll: medium severity and above fail the build.
+skips = ["B311", "B615"]

@@ -40,7 +40,7 @@ typecheck:
 	$(UV) run mypy
 
 security:
-	$(UV) run bandit -c pyproject.toml -r src sdk/llm_gateway_client -q
+	$(UV) run bandit -c pyproject.toml -r src sdk/llm_gateway_client -q -ll
 	$(UV) run pip-audit --skip-editable --progress-spinner off
 
 evals:

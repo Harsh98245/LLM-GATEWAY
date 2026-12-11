@@ -124,7 +124,7 @@ requests use a fallback).
 |---|---|
 | Create a team or key | `POST /v1/admin/teams`, `POST /v1/admin/teams/{id}/keys` (the key is shown once) |
 | Rotate a key | `POST /v1/admin/keys/{id}/rotate` with `grace_hours`. The old key expires after the grace period; revoke it to end it at once. |
-| Ship a prompt change | Create a draft → `evalkit run` → `evalkit promote` (runs the gate) → optional canary with `PUT .../rollout` |
-| Review feedback candidates | `GET /v1/admin/candidates` → `POST .../review` with `expected` → `GET .../export` |
+| Ship a prompt change | Add `prompts/<name>/<version>.yaml` in a PR (CI runs the eval gate) → after merge, canary it with `PUT /v1/admin/prompts/{name}/rollout` → activate with `POST .../{version}/activate` |
+| Review feedback candidates | `GET /v1/admin/candidates` → `POST .../review` with `expected` → `GET .../export` → `llm-eval promote --dest datasets/<eval>.jsonl` |
 | Apply DB migrations | The container runs `alembic upgrade head` at start. To run it by hand: `uv run alembic upgrade head`. |
 | Tear down AWS | `make destroy` (asks for confirmation, then runs `terraform destroy` for the chosen tier) |

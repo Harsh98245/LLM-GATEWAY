@@ -10,7 +10,7 @@ target:
 concurrency: 8
 # Absolute floors were first set at 0.80/0.75 before any run; the first offline baseline
 # measured 0.769/0.755, so the floors were lowered to 0.70/0.70. The main check is
-# max_drop against the stored baseline. (Recorded in docs/RESULTS.md.)
+# max_drop against the stored baseline. (The measured values are in the recorded baseline run.)
 gate:
   accuracy: { min: 0.70, max_drop: 0.03 }
   macro_f1: { min: 0.70, max_drop: 0.05 }

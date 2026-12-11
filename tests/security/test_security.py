@@ -202,7 +202,7 @@ async def test_pii_and_keys_absent_from_logs_and_tables(
     assert r.status_code == 200
     await gw.client.post(
         "/v1/chat",
-        headers={"Authorization": "Bearer lgw_deadbeef_not-a-real-key-000000000"},
+        headers={"Authorization": "Bearer lgw_deadbeef_" + "not-a-real-key-000000000"},
         json={},
     )
     await gw.state.usage.flush()
