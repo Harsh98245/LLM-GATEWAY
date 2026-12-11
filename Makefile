@@ -20,7 +20,7 @@ down:
 	docker compose down
 
 test:
-	$(UV) run pytest -m "not integration" --cov --cov-report=term --cov-report=xml
+	$(UV) run pytest -m "not integration and not contract" --cov --cov-report=term --cov-report=xml
 
 test-integration:
 	$(PY) scripts/run_integration_tests.py
@@ -47,7 +47,7 @@ evals:
 	$(PY) scripts/run_offline_evals.py
 
 evals-baseline:
-	$(PY) scripts/run_offline_evals.py --baseline
+	$(PY) scripts/run_offline_evals.py --record
 
 results:
 	$(PY) scripts/build_results.py

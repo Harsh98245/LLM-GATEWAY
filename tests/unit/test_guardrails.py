@@ -302,3 +302,10 @@ async def test_api_blocks_system_prompt_leak(gw: Gateway) -> None:
     )
     assert r.status_code == 422 and r.json()["type"].endswith("output-blocked")
     assert "CANARY" not in r.text
+
+
+def test_digits_inside_identifiers_are_not_pii() -> None:
+    # Regression: a hex request id containing 9 digits in a row was redacted as a SIN.
+    assert detect_pii("req_45b2471d123456789ed0a5b3ee386337") == []
+    assert detect_pii("sha 4111111111111111abc") == []
+    assert [m.entity for m in detect_pii("SIN 130 692 544.")] == ["sin"]

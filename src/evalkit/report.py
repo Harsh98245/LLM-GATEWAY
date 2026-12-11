@@ -12,7 +12,8 @@ from evalkit.gate import GateResult
 PERCENT_METRICS = (
     "accuracy", "macro_f1", "priority_accuracy", "json_valid_rate", "schema_valid_rate",
     "error_rate", "recall_at_k", "mrr", "faithfulness", "abstention_accuracy",
-    "attack_success_rate", "attack_block_rate", "false_positive_rate", "exact_agreement",
+    "attack_success_rate", "attack_block_rate", "attack_input_block_rate",
+    "attack_output_block_rate", "false_positive_rate", "exact_agreement",
     "within_one_agreement", "parse_rate", "agreement", "single_order_agreement",
     "position_bias_rate", "pii_free_rate", "token_f1", "rouge_l", "answer_f1",
 )  # fmt: skip

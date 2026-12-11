@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse, Response
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 
 from gateway.api import admin, admin_prompts, auth, chat, embeddings, feedback, models, usage
-from gateway.api.errors import ProblemError, install_error_handlers
+from gateway.api.errors import PROBLEM_RESPONSES, ProblemError, install_error_handlers
 from gateway.api.middleware import BodySizeLimitMiddleware, RequestIdMiddleware
 from gateway.config import Settings, get_settings, load_app_config
 from gateway.core.authn import Authenticator
@@ -94,8 +94,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(RequestIdMiddleware)
 
     for module in (auth, chat, embeddings, feedback, models, usage, admin, admin_prompts):
-        app.include_router(module.router)
-    app.include_router(feedback.admin_router)
+        app.include_router(module.router, responses=PROBLEM_RESPONSES)
+    app.include_router(feedback.admin_router, responses=PROBLEM_RESPONSES)
 
     @app.get("/healthz", tags=["ops"])
     async def healthz() -> dict[str, str]:

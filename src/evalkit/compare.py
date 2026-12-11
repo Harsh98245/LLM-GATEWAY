@@ -74,11 +74,16 @@ def compare_scores(
     return out
 
 
-def compare_runs(a_dir: Path, b_dir: Path, flip_metric: str | None = None) -> Comparison:
-    """Compare two saved runs. ``flip_metric`` lists examples that went 1 -> 0 or 0 -> 1."""
+def compare_runs(
+    a_dir: Path, b_dir: Path, flip_metric: str | None = None, *, same_eval: bool = True
+) -> Comparison:
+    """Compare two saved runs. ``flip_metric`` lists examples that went 1 -> 0 or 0 -> 1.
+
+    ``same_eval=False`` allows two evals over the same dataset (e.g. guardrails on/off).
+    """
     a_manifest, a_summary, a_results = load_run(a_dir)
     b_manifest, b_summary, b_results = load_run(b_dir)
-    if a_manifest["eval"] != b_manifest["eval"]:
+    if same_eval and a_manifest["eval"] != b_manifest["eval"]:
         raise ValueError(f"different evals: {a_manifest['eval']} vs {b_manifest['eval']}")
     cmp = Comparison(
         a_manifest, b_manifest, compare_scores(a_summary, b_summary, a_results, b_results)

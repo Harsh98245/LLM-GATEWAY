@@ -8,6 +8,7 @@ from typing import Any
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel, ConfigDict
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from gateway.obs.context import request_id_var
@@ -15,6 +16,37 @@ from gateway.obs.context import request_id_var
 PROBLEM_TYPE_PREFIX = "urn:llm-gateway:problem:"
 PROBLEM_MEDIA_TYPE = "application/problem+json"
 logger = logging.getLogger("gateway.errors")
+
+
+class Problem(BaseModel):
+    """The problem+json body every error response uses (extra members allowed)."""
+
+    model_config = ConfigDict(extra="allow")
+    type: str
+    title: str
+    status: int
+    request_id: str
+    detail: str | None = None
+    instance: str | None = None
+
+
+_ERROR_DESCRIPTIONS = {
+    400: "Invalid request, or refused by an input guardrail (input-blocked)",
+    401: "Missing, invalid, expired or revoked credentials",
+    403: "Missing scope, model not allowed for the team, or live providers disabled",
+    404: "Unknown model alias, prompt, request or resource",
+    409: "Conflict (immutable prompt version, idempotent request in progress)",
+    413: "Request body too large",
+    422: "Validation error, or output refused by a guardrail (output-blocked)",
+    429: "Rate limit, daily token quota or spend cap reached (see Retry-After)",
+    502: "Provider error or invalid model output (output-invalid)",
+    503: "Providers unavailable, limits store unavailable or guardrail unavailable",
+}
+
+PROBLEM_RESPONSES: dict[int | str, dict[str, Any]] = {
+    status: {"model": Problem, "description": desc, "content": {PROBLEM_MEDIA_TYPE: {}}}
+    for status, desc in _ERROR_DESCRIPTIONS.items()
+}
 
 
 class ProblemError(Exception):

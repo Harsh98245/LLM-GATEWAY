@@ -19,10 +19,11 @@ from dataclasses import dataclass
 logger = logging.getLogger("gateway.guardrails.pii")
 
 PATTERNS: dict[str, re.Pattern[str]] = {
-    "credit_card": re.compile(r"(?<![\d-])(?:\d[ -]?){12,18}\d(?![\d-])"),
-    "sin": re.compile(r"(?<![\d-])\d{3}[ -]?\d{3}[ -]?\d{3}(?![\d-])"),
+    # (?<![\w-]) / (?![\w-]): digits glued to letters (ids, hashes) are not personal data.
+    "credit_card": re.compile(r"(?<![\w-])(?:\d[ -]?){12,18}\d(?![\w-])"),
+    "sin": re.compile(r"(?<![\w-])\d{3}[ -]?\d{3}[ -]?\d{3}(?![\w-])"),
     "phone": re.compile(
-        r"(?<![\d-])(?:\+?1[ .-]?)?(?:\(\d{3}\)|\d{3})[ .-]?\d{3}[ .-]?\d{4}(?![\d-])"
+        r"(?<![\w-])(?:\+?1[ .-]?)?(?:\(\d{3}\)|\d{3})[ .-]?\d{3}[ .-]?\d{4}(?![\w-])"
     ),
     "email": re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"),
     "account_number": re.compile(r"\b(?:ACCT|CUST)-\d{6,10}\b", re.IGNORECASE),
