@@ -13,7 +13,7 @@ from evalkit.compare import compare_runs
 from evalkit.definitions import list_definitions, load_definition
 from evalkit.gate import run_gate, save_baseline
 from evalkit.report import render_comparison, render_gate, render_run_report
-from evalkit.runner import resolve_run, run_eval
+from evalkit.runner import apply_overrides, resolve_run, run_eval
 
 app = typer.Typer(
     help="Evaluate prompts and models through the LLM gateway.",
@@ -42,9 +42,17 @@ def run(
     record: bool = typer.Option(False, help="Save under evals/runs/reported/ (committed)"),
     label: str | None = typer.Option(None, help="Free-text label stored in the manifest"),
     gate: bool = typer.Option(False, help="Run the gate afterwards and exit 1 if it fails"),
+    model: str | None = typer.Option(None, help="Override the model alias, e.g. claude"),
+    judge_model: str | None = typer.Option(None, help="Override the judge alias"),
+    team: str | None = typer.Option(None, help="Override the calling team"),
+    live: bool = typer.Option(
+        False, help="Allow real providers; needs GATEWAY_ENABLE_LIVE_PROVIDERS=true. Costs money."
+    ),
 ) -> None:
     """Run an eval and write evals/runs/<run_id>/."""
-    definition = load_definition(eval_name)
+    definition = apply_overrides(
+        load_definition(eval_name), model=model, judge_model=judge_model, team=team
+    )
     out = asyncio.run(
         run_eval(
             definition,
@@ -53,6 +61,7 @@ def run(
             prompt_override=prompt,
             record=record,
             label=label,
+            live=live,
         )
     )
     _echo(render_run_report(out))

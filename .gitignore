@@ -34,7 +34,10 @@ loadtests/results/raw/
 *.tfstate.*
 *.tfplan
 crash.log
-.terraform.lock.hcl
+*.tfvars
+!*.tfvars.example
+backend.hcl
+# provider lock files are committed for reproducible inits
 
 # Editors / OS
 .vscode/

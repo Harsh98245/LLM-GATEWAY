@@ -92,8 +92,17 @@ def http_keys() -> dict[str, str]:
 
 
 @asynccontextmanager
-async def open_target(base_url: str | None = None) -> AsyncIterator[GatewayTarget]:
-    """Yield a GatewayTarget: in-process when ``base_url`` is None, else HTTP."""
+async def open_target(
+    base_url: str | None = None, *, live: bool = False
+) -> AsyncIterator[GatewayTarget]:
+    """Yield a GatewayTarget: in-process when ``base_url`` is None, else HTTP.
+
+    ``live=True`` lets the in-process gateway call real providers. It also needs
+    ``GATEWAY_ENABLE_LIVE_PROVIDERS=true`` in the environment, so one flag alone never
+    spends money.
+    """
+    if live and os.environ.get("GATEWAY_ENABLE_LIVE_PROVIDERS", "").lower() != "true":
+        raise RuntimeError("--live needs GATEWAY_ENABLE_LIVE_PROVIDERS=true in the environment")
     if base_url:
         target = GatewayTarget("http", base_url, http_keys())
         try:
@@ -118,14 +127,18 @@ async def open_target(base_url: str | None = None) -> AsyncIterator[GatewayTarge
             prompts_dir=REPO_ROOT / "prompts",
             auto_setup=True,
             fake_error_rate=0.0,
-            enable_live_providers=False,
+            enable_live_providers=live,
             trace_sample_rate=0.0,
             _env_file=None,
         )
         app = create_app(settings)
         async with app.router.lifespan_context(app):
             target = GatewayTarget(
-                "in-process", "http://evalkit.local", keys, httpx.ASGITransport(app=app)
+                "in-process",
+                "http://evalkit.local",
+                keys,
+                httpx.ASGITransport(app=app),
+                live_providers=live,
             )
             try:
                 yield target

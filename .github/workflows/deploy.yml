@@ -1,0 +1,97 @@
+# Build the gateway image, push it to ECR and roll it out to ECS.
+#
+# Manual only, and the job runs in the protected "production" environment, so a reviewer
+# can be required before it starts. AWS access uses GitHub OIDC (no stored AWS keys); the
+# role is created by infra/terraform/bootstrap and only trusts this environment.
+#
+# Environment variables to set in GitHub (Settings -> Environments -> production -> Variables):
+#   AWS_REGION, AWS_DEPLOY_ROLE_ARN, ECR_REPOSITORY_URL, ECS_CLUSTER, ECS_SERVICE,
+#   ECS_TASK_FAMILY, GATEWAY_URL   (all printed by terraform output)
+name: deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Git ref to deploy (must have passed CI)
+        required: true
+        default: main
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Check that CI passed for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(git rev-parse HEAD)
+          state=$(gh api "repos/${{ github.repository }}/commits/$sha/check-runs" \
+            --jq '[.check_runs[] | select(.name == "gate")] | first | .conclusion // "missing"')
+          echo "CI gate for $sha: $state"
+          test "$state" = "success"
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          role-session-name: deploy-${{ github.run_id }}
+
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push image
+        id: image
+        env:
+          REPO: ${{ vars.ECR_REPOSITORY_URL }}
+        run: |
+          tag="$(git rev-parse --short=12 HEAD)"
+          docker build --pull -t "$REPO:$tag" .
+          docker push "$REPO:$tag"
+          echo "uri=$REPO:$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Current task definition
+        run: |
+          aws ecs describe-task-definition --task-definition "${{ vars.ECS_TASK_FAMILY }}" \
+            --query taskDefinition > task-def.json
+
+      - id: render
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: task-def.json
+          container-name: gateway
+          image: ${{ steps.image.outputs.uri }}
+
+      - name: Deploy and wait for a stable service
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.render.outputs.task-definition }}
+          cluster: ${{ vars.ECS_CLUSTER }}
+          service: ${{ vars.ECS_SERVICE }}
+          wait-for-service-stability: true
+          wait-for-minutes: 15
+
+      - name: Smoke test
+        env:
+          GATEWAY_URL: ${{ vars.GATEWAY_URL }}
+        run: |
+          for i in $(seq 1 10); do
+            if curl -fsS "$GATEWAY_URL/readyz"; then echo; exit 0; fi
+            sleep 6
+          done
+          echo "readyz did not pass; ECS deployment circuit breaker will roll back failed tasks" >&2
+          exit 1

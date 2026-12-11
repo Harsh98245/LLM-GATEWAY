@@ -130,9 +130,7 @@ async def run_definition(
 ) -> tuple[list[ItemResult], dict[str, Any], dict[str, Any]]:
     """Run every example; return (items, summary, details)."""
     if prompt_override:
-        definition = definition.model_copy(
-            update={"target": definition.target.model_copy(update={"prompt": prompt_override})}
-        )
+        definition = apply_overrides(definition, prompt=prompt_override)
     task = make_task(definition)
     client = target.client(definition.target.team)
     judge = (
@@ -152,6 +150,26 @@ async def run_definition(
     return list(items), summarise(list(items), extra), details
 
 
+def apply_overrides(
+    definition: EvalDefinition,
+    *,
+    prompt: str | None = None,
+    model: str | None = None,
+    judge_model: str | None = None,
+    team: str | None = None,
+) -> EvalDefinition:
+    """A copy of ``definition`` with the given target fields replaced (None keeps them)."""
+    target_update = {
+        k: v for k, v in {"prompt": prompt, "model": model, "team": team}.items() if v is not None
+    }
+    update: dict[str, Any] = {}
+    if target_update:
+        update["target"] = definition.target.model_copy(update=target_update)
+    if judge_model is not None:
+        update["judge_model"] = judge_model
+    return definition.model_copy(update=update) if update else definition
+
+
 async def run_eval(
     definition: EvalDefinition,
     *,
@@ -160,11 +178,12 @@ async def run_eval(
     prompt_override: str | None = None,
     record: bool = False,
     label: str | None = None,
+    live: bool = False,
 ) -> Path:
     """Run an eval end to end and write the run folder. Returns its path."""
     started = datetime.now(UTC)
     t0 = time.perf_counter()
-    async with open_target(base_url) as target:
+    async with open_target(base_url, live=live) as target:
         items, summary, details = await run_definition(
             definition, target, limit=limit, prompt_override=prompt_override
         )

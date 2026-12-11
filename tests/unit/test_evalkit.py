@@ -122,3 +122,28 @@ def test_definition_rejects_unknown_fields() -> None:
         EvalDefinition.model_validate(
             {"name": "x", "description": "d", "task": "triage", "dataset": "x", "oops": 1}
         )
+
+
+def test_apply_overrides_replaces_only_given_fields() -> None:
+    from evalkit.runner import apply_overrides
+
+    d = load_definition("support-summary")
+    same = apply_overrides(d)
+    assert same is d
+    o = apply_overrides(d, model="claude", judge_model="claude-judge", team="platform-admin")
+    assert (o.target.model, o.judge_model, o.target.team) == (
+        "claude",
+        "claude-judge",
+        "platform-admin",
+    )
+    assert o.target.prompt == d.target.prompt
+    assert d.target.model != "claude"
+
+
+async def test_live_target_needs_env_switch(monkeypatch: pytest.MonkeyPatch) -> None:
+    from evalkit.target import open_target
+
+    monkeypatch.delenv("GATEWAY_ENABLE_LIVE_PROVIDERS", raising=False)
+    with pytest.raises(RuntimeError, match="GATEWAY_ENABLE_LIVE_PROVIDERS"):
+        async with open_target(live=True):
+            pass

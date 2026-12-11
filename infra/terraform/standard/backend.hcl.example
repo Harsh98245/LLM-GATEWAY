@@ -1,0 +1,6 @@
+# Copy to backend.hcl (gitignored) and set the bucket from the bootstrap output.
+bucket       = "llm-gateway-tfstate-<account-id>"
+key          = "standard/terraform.tfstate"
+region       = "ca-central-1"
+encrypt      = true
+use_lockfile = true

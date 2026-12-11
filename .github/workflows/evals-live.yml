@@ -1,0 +1,79 @@
+# Run one eval against a real model provider. THIS COSTS MONEY.
+#
+# Manual only. It needs:
+#   - the repository secret ANTHROPIC_API_KEY (in the "live-evals" environment),
+#   - typing the confirmation phrase below,
+#   - the in-process gateway's own guards: GATEWAY_ENABLE_LIVE_PROVIDERS=true, a team with
+#     allow_live (platform-admin), and that team's daily spend cap in configs/teams.yaml.
+# The default limit of 20 examples keeps one run small. Results are uploaded as an artifact
+# and are never committed automatically.
+name: evals-live
+
+on:
+  workflow_dispatch:
+    inputs:
+      eval:
+        description: Eval definition (see `llm-eval list`)
+        required: true
+        default: support-triage
+      model:
+        description: Model alias to evaluate
+        required: true
+        default: claude-fast
+      judge_model:
+        description: Judge alias (judge evals only)
+        required: false
+        default: claude-judge
+      limit:
+        description: Number of examples
+        required: true
+        default: "20"
+      confirm:
+        description: Type "I accept live provider costs" to run
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  live-eval:
+    runs-on: ubuntu-latest
+    environment: live-evals
+    timeout-minutes: 30
+    steps:
+      - name: Confirm cost
+        if: inputs.confirm != 'I accept live provider costs'
+        run: |
+          echo "Confirmation phrase not given; nothing was run." >&2
+          exit 1
+
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.13"
+          enable-cache: true
+
+      - run: uv sync --frozen
+
+      - name: Run eval against the live provider
+        env:
+          GATEWAY_ENABLE_LIVE_PROVIDERS: "true"
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          EVAL: ${{ inputs.eval }}
+          MODEL: ${{ inputs.model }}
+          JUDGE: ${{ inputs.judge_model }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          case "$LIMIT" in (*[!0-9]*|'') echo "limit must be a number" >&2; exit 1;; esac
+          if [ "$LIMIT" -gt 200 ]; then echo "limit capped at 200" >&2; exit 1; fi
+          uv run llm-eval run "$EVAL" --live --team platform-admin \
+            --model "$MODEL" --judge-model "$JUDGE" --limit "$LIMIT" \
+            --label "live:${MODEL}:${GITHUB_SHA::12}"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-eval-${{ inputs.eval }}-${{ github.run_id }}
+          path: evals/runs/
+          retention-days: 30
