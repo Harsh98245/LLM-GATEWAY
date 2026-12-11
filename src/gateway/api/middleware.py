@@ -34,10 +34,17 @@ class RequestIdMiddleware:
         rid = incoming if incoming and _VALID_ID.match(incoming) else new_request_id()
         token = request_id_var.set(rid)
 
+        is_api = scope.get("path", "").startswith("/v1/")
+
         async def send_with_id(message: Message) -> None:
             if message["type"] == "http.response.start":
                 headers = [(k, v) for k, v in message.get("headers", []) if k != b"x-request-id"]
                 headers.append((b"x-request-id", rid.encode()))
+                names = {k.lower() for k, _ in headers}
+                headers.append((b"x-content-type-options", b"nosniff"))
+                if is_api and b"cache-control" not in names:
+                    # API responses carry model output and usage data: never cache them.
+                    headers.append((b"cache-control", b"no-store"))
                 message["headers"] = headers
             await send(message)
 

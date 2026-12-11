@@ -36,9 +36,8 @@ async def main_async(prompt: str | None, base_url: str | None, limit: int | None
         m = summary["metrics"].get(name)
         if m:
             ci = m.get("ci95") or [None, None]
-            print(
-                f"  {name:<22} {fmt(name, m['value']):>8}   95% CI {fmt(name, ci[0])} .. {fmt(name, ci[1])}"
-            )
+            interval = f"{fmt(name, ci[0])} .. {fmt(name, ci[1])}"
+            print(f"  {name:<22} {fmt(name, m['value']):>8}   95% CI {interval}")
     worst = sorted(
         (i for i in items if i.scores.get("faithfulness") is not None),
         key=lambda i: i.scores["faithfulness"] or 0,
